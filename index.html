@@ -6,6 +6,7 @@
     <title>Срочный выкуп авто в Москве и МО — Деньги за 1 час | Potemkin Auto</title>
     <meta name="description" content="Выкупим ваш автомобиль в Москве и Московской области за 1 час. Деньги сразу наличными или на карту. Бесплатная оценка и эвакуатор. Работаем 7 дней в неделю.">
     <meta name="keywords" content="выкуп авто Москва, срочный выкуп автомобилей, продать авто быстро, выкуп битых авто, автовыкуп МО">
+    
     <meta property="og:title" content="Выкупим ваш авто за 1 час — Деньги сразу">
     <meta property="og:description" content="Бесплатная оценка за 15 минут. До 95% от рыночной цены. Москва и МО.">
     <meta property="og:type" content="website">
@@ -41,16 +42,24 @@
     <!-- /Yandex.Metrika counter -->
 
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
         :root {
             --primary: #ff4d00;
             --primary-dark: #e04400;
+            --primary-glow: rgba(255, 77, 0, 0.5);
             --dark: #1a1a1a;
             --darker: #0d0d0d;
             --gray: #2a2a2a;
             --light-gray: #8a8a8a;
             --white: #ffffff;
+            --green: #25d366;
+            --blue: #0088cc;
+            --max-blue: #0077FF;
             --red: #ff3b3b;
         }
 
@@ -62,8 +71,13 @@
             overflow-x: hidden;
         }
 
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
 
+        /* HEADER */
         header {
             background: rgba(13, 13, 13, 0.98);
             backdrop-filter: blur(10px);
@@ -75,7 +89,9 @@
             transition: all 0.3s;
         }
 
-        header.scrolled { box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5); }
+        header.scrolled {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
 
         .header-inner {
             display: flex;
@@ -92,7 +108,9 @@
             letter-spacing: 1px;
         }
 
-        .logo span { color: var(--primary); }
+        .logo span {
+            color: var(--primary);
+        }
 
         .header-phone {
             color: var(--white);
@@ -113,6 +131,7 @@
             transform: scale(1.05);
         }
 
+        /* HERO */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -125,7 +144,10 @@
         .hero::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background: radial-gradient(ellipse at 30% 50%, rgba(255, 77, 0, 0.08) 0%, transparent 60%);
         }
 
@@ -177,7 +199,8 @@
         }
 
         .urgency-badge .dot {
-            width: 8px; height: 8px;
+            width: 8px;
+            height: 8px;
             background: var(--red);
             border-radius: 50%;
             animation: blink 1.5s ease-in-out infinite;
@@ -188,11 +211,15 @@
             50% { opacity: 0.3; }
         }
 
-        .hero-features { list-style: none; margin-bottom: 40px; }
+        .hero-features {
+            list-style: none;
+            margin-bottom: 40px;
+        }
 
         .hero-features li {
             font-size: 18px;
-            padding: 10px 0 10px 35px;
+            padding: 10px 0;
+            padding-left: 35px;
             position: relative;
         }
 
@@ -205,6 +232,7 @@
             font-size: 22px;
         }
 
+        /* FORM */
         .hero-form {
             background: var(--gray);
             border-radius: 20px;
@@ -229,8 +257,9 @@
 
         .hero-form h3 {
             font-size: 24px;
-            margin: 10px 0;
+            margin-bottom: 10px;
             text-align: center;
+            margin-top: 10px;
         }
 
         .hero-form .form-subtitle {
@@ -240,9 +269,12 @@
             font-size: 14px;
         }
 
-        .form-group { margin-bottom: 15px; }
+        .form-group {
+            margin-bottom: 15px;
+        }
 
-        .form-group input, .form-group select {
+        .form-group input,
+        .form-group select {
             width: 100%;
             padding: 16px 20px;
             background: var(--dark);
@@ -253,13 +285,16 @@
             transition: all 0.3s;
         }
 
-        .form-group input:focus, .form-group select:focus {
+        .form-group input:focus,
+        .form-group select:focus {
             outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.1);
         }
 
-        .form-group input::placeholder { color: var(--light-gray); }
+        .form-group input::placeholder {
+            color: var(--light-gray);
+        }
 
         .form-group input.error {
             border-color: var(--red);
@@ -323,10 +358,13 @@
             color: var(--light-gray);
         }
 
-        .form-social-proof .avatars { display: flex; }
+        .form-social-proof .avatars {
+            display: flex;
+        }
 
         .form-social-proof .avatar {
-            width: 28px; height: 28px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             background: var(--primary);
             border: 2px solid var(--gray);
@@ -338,8 +376,11 @@
             font-weight: 700;
         }
 
-        .form-social-proof .avatar:first-child { margin-left: 0; }
+        .form-social-proof .avatar:first-child {
+            margin-left: 0;
+        }
 
+        /* TRUST BAR */
         .trust-bar {
             background: var(--dark);
             padding: 30px 0;
@@ -354,7 +395,9 @@
             text-align: center;
         }
 
-        .trust-item { padding: 10px; }
+        .trust-item {
+            padding: 10px;
+        }
 
         .trust-number {
             font-size: 42px;
@@ -369,7 +412,10 @@
             margin-top: 5px;
         }
 
-        section { padding: 80px 0; }
+        /* SECTIONS */
+        section {
+            padding: 80px 0;
+        }
 
         .section-title {
             text-align: center;
@@ -379,7 +425,9 @@
             text-transform: uppercase;
         }
 
-        .section-title span { color: var(--primary); }
+        .section-title span {
+            color: var(--primary);
+        }
 
         .section-subtitle {
             text-align: center;
@@ -388,7 +436,9 @@
             margin-bottom: 50px;
         }
 
-        .advantages { background: var(--dark); }
+        .advantages {
+            background: var(--dark);
+        }
 
         .advantages-grid {
             display: grid;
@@ -409,18 +459,30 @@
             transform: translateY(-5px);
         }
 
-        .advantage-icon { font-size: 48px; margin-bottom: 20px; }
+        .advantage-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
 
-        .advantage-card h3 { font-size: 20px; margin-bottom: 12px; }
+        .advantage-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
 
-        .advantage-card p { color: var(--light-gray); font-size: 15px; }
+        .advantage-card p {
+            color: var(--light-gray);
+            font-size: 15px;
+        }
 
         .section-cta {
             text-align: center;
             margin-top: 50px;
         }
 
-        .section-cta .btn { max-width: 400px; margin: 0 auto; }
+        .section-cta .btn {
+            max-width: 400px;
+            margin: 0 auto;
+        }
 
         .steps-grid {
             display: grid;
@@ -433,7 +495,8 @@
             content: '';
             position: absolute;
             top: 40px;
-            left: 10%; right: 10%;
+            left: 10%;
+            right: 10%;
             height: 2px;
             background: linear-gradient(90deg, var(--primary), transparent);
             z-index: 0;
@@ -446,7 +509,8 @@
         }
 
         .step-number {
-            width: 80px; height: 80px;
+            width: 80px;
+            height: 80px;
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             border-radius: 50%;
             display: flex;
@@ -458,11 +522,19 @@
             box-shadow: 0 10px 30px rgba(255, 77, 0, 0.3);
         }
 
-        .step-card h3 { font-size: 18px; margin-bottom: 10px; }
+        .step-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
 
-        .step-card p { color: var(--light-gray); font-size: 14px; }
+        .step-card p {
+            color: var(--light-gray);
+            font-size: 14px;
+        }
 
-        .what-we-buy { background: var(--dark); }
+        .what-we-buy {
+            background: var(--dark);
+        }
 
         .buy-grid {
             display: grid;
@@ -482,9 +554,14 @@
             border-left: 4px solid var(--primary);
         }
 
-        .buy-item-icon { font-size: 28px; }
+        .buy-item-icon {
+            font-size: 28px;
+        }
 
-        .buy-item span { font-size: 16px; font-weight: 500; }
+        .buy-item span {
+            font-size: 16px;
+            font-weight: 500;
+        }
 
         .contacts {
             background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
@@ -516,21 +593,38 @@
             transition: all 0.3s;
         }
 
-        .contact-btn:hover { transform: translateX(5px); }
+        .contact-btn:hover {
+            transform: translateX(5px);
+        }
 
-        .contact-btn.phone { background: linear-gradient(135deg, #ff4d00, #e04400); }
-        .contact-btn.whatsapp { background: linear-gradient(135deg, #25d366, #1da851); }
-        .contact-btn.telegram { background: linear-gradient(135deg, #0088cc, #006699); }
-        .contact-btn.max { background: linear-gradient(135deg, #3B82F6, #8B5CF6); }
+        .contact-btn.phone {
+            background: linear-gradient(135deg, #ff4d00, #e04400);
+        }
+
+        .contact-btn.whatsapp {
+            background: linear-gradient(135deg, #25d366, #1da851);
+        }
+
+        .contact-btn.telegram {
+            background: linear-gradient(135deg, #0088cc, #006699);
+        }
+
+        .contact-btn.max {
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+        }
 
         .contact-btn-icon {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 32px; height: 32px;
+            width: 32px;
+            height: 32px;
         }
 
-        .contact-btn-icon svg { width: 28px; height: 28px; }
+        .contact-btn-icon svg {
+            width: 28px;
+            height: 28px;
+        }
 
         .contact-info {
             background: var(--gray);
@@ -538,13 +632,25 @@
             padding: 35px;
         }
 
-        .contact-info h3 { font-size: 22px; margin-bottom: 20px; }
+        .contact-info h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
 
-        .contact-info p { color: var(--light-gray); margin-bottom: 15px; font-size: 16px; }
+        .contact-info p {
+            color: var(--light-gray);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
 
-        .contact-info strong { color: var(--white); }
+        .contact-info strong {
+            color: var(--white);
+        }
 
-        .faq-list { max-width: 800px; margin: 0 auto; }
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
 
         .faq-item {
             background: var(--gray);
@@ -565,7 +671,9 @@
             transition: background 0.3s;
         }
 
-        .faq-question:hover { background: rgba(255, 77, 0, 0.05); }
+        .faq-question:hover {
+            background: rgba(255, 77, 0, 0.05);
+        }
 
         .faq-question::after {
             content: '+';
@@ -574,7 +682,9 @@
             transition: transform 0.3s;
         }
 
-        .faq-item.active .faq-question::after { transform: rotate(45deg); }
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
 
         .faq-answer {
             padding: 0 25px;
@@ -596,8 +706,12 @@
             border-top: 1px solid rgba(255, 77, 0, 0.1);
         }
 
-        footer p { color: var(--light-gray); font-size: 14px; }
+        footer p {
+            color: var(--light-gray);
+            font-size: 14px;
+        }
 
+        /* FLOATING MESSANGERS PANEL */
         .messengers-panel {
             position: fixed;
             bottom: 25px;
@@ -610,7 +724,8 @@
         }
 
         .messengers-toggle {
-            width: 65px; height: 65px;
+            width: 65px;
+            height: 65px;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             border: none;
@@ -631,15 +746,20 @@
             box-shadow: 0 12px 35px rgba(255, 77, 0, 0.7);
         }
 
-        .messengers-toggle.active { transform: rotate(45deg); }
+        .messengers-toggle.active {
+            transform: rotate(45deg);
+        }
 
         .messengers-toggle svg {
-            width: 32px; height: 32px;
+            width: 32px;
+            height: 32px;
             fill: white;
             transition: transform 0.3s;
         }
 
-        .messengers-toggle.active svg { transform: rotate(45deg); }
+        .messengers-toggle.active svg {
+            transform: rotate(45deg);
+        }
 
         .messengers-list {
             display: flex;
@@ -687,21 +807,43 @@
         .messengers-list.open .messenger-btn:nth-child(3) { transition-delay: 0.15s; }
         .messengers-list.open .messenger-btn:nth-child(4) { transition-delay: 0.2s; }
 
-        .messenger-btn:hover { transform: translateX(-5px) scale(1.05); }
+        .messenger-btn:hover {
+            transform: translateX(-5px) scale(1.05);
+        }
 
-        .messenger-btn.whatsapp { background: linear-gradient(135deg, #25d366, #1da851); }
-        .messenger-btn.telegram { background: linear-gradient(135deg, #0088cc, #006699); }
-        .messenger-btn.max { background: linear-gradient(135deg, #3B82F6, #8B5CF6); }
-        .messenger-btn.phone { background: linear-gradient(135deg, #ff4d00, #e04400); }
+        .messenger-btn.whatsapp {
+            background: linear-gradient(135deg, #25d366, #1da851);
+        }
 
-        .messenger-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+        .messenger-btn.telegram {
+            background: linear-gradient(135deg, #0088cc, #006699);
+        }
 
-        .messenger-btn .label { white-space: nowrap; }
+        .messenger-btn.max {
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+        }
+
+        .messenger-btn.phone {
+            background: linear-gradient(135deg, #ff4d00, #e04400);
+        }
+
+        .messenger-btn svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .messenger-btn .label {
+            white-space: nowrap;
+        }
 
         .messengers-toggle::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             border-radius: 50%;
             background: var(--primary);
             animation: pulse-ring 2s ease-out infinite;
@@ -713,9 +855,14 @@
             100% { transform: scale(1.5); opacity: 0; }
         }
 
-        .messengers-toggle.active::before { animation: none; }
+        .messengers-toggle.active::before {
+            animation: none;
+        }
 
-        .call-button-wrapper { display: none; }
+        /* КНОПКА ПОЗВОНИТЬ - ПО УМОЛЧАНИЮ СКРЫТА (десктоп/планшет) */
+        .call-button-wrapper {
+            display: none;
+        }
 
         .call-button {
             display: flex;
@@ -745,8 +892,12 @@
         }
 
         @keyframes call-pulse {
-            0%, 100% { box-shadow: 0 10px 40px rgba(255, 77, 0, 0.6), 0 0 0 0 rgba(255, 77, 0, 0.7); }
-            50% { box-shadow: 0 10px 40px rgba(255, 77, 0, 0.6), 0 0 0 15px rgba(255, 77, 0, 0); }
+            0%, 100% {
+                box-shadow: 0 10px 40px rgba(255, 77, 0, 0.6), 0 0 0 0 rgba(255, 77, 0, 0.7);
+            }
+            50% {
+                box-shadow: 0 10px 40px rgba(255, 77, 0, 0.6), 0 0 0 15px rgba(255, 77, 0, 0);
+            }
         }
 
         .call-button:hover {
@@ -755,7 +906,8 @@
         }
 
         .call-button .call-icon {
-            width: 36px; height: 36px;
+            width: 36px;
+            height: 36px;
             background: white;
             border-radius: 50%;
             display: flex;
@@ -765,7 +917,8 @@
         }
 
         .call-button .call-icon svg {
-            width: 20px; height: 20px;
+            width: 20px;
+            height: 20px;
             fill: var(--primary);
         }
 
@@ -775,7 +928,9 @@
             line-height: 1.1;
         }
 
-        .call-button .call-title { font-size: 18px; }
+        .call-button .call-title {
+            font-size: 18px;
+        }
 
         .call-button .call-subtitle {
             font-size: 11px;
@@ -784,18 +939,28 @@
             letter-spacing: 0.5px;
         }
 
-        /* Десктоп: в панели мессенджеров показываем номер телефона текстом */
-        .messenger-btn.phone .phone-icon { display: none; }
+        /* Стили для кнопки "Позвонить" в панели мессенджеров */
+        .messenger-btn.phone .phone-icon {
+            display: none;
+        }
+
         .messenger-btn.phone .phone-number-desktop {
             display: inline;
             font-size: 15px;
             font-weight: 600;
         }
-        .messenger-btn.phone .label { display: none; }
 
+        .messenger-btn.phone .label {
+            display: none;
+        }
+
+        /* EXIT-INTENT POPUP */
         .exit-popup-overlay {
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background: rgba(0, 0, 0, 0.8);
             z-index: 20000;
             display: none;
@@ -823,12 +988,16 @@
             transition: transform 0.3s;
         }
 
-        .exit-popup-overlay.show .exit-popup { transform: scale(1); }
+        .exit-popup-overlay.show .exit-popup {
+            transform: scale(1);
+        }
 
         .exit-popup-close {
             position: absolute;
-            top: 15px; right: 15px;
-            width: 30px; height: 30px;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
             background: none;
             border: none;
             color: var(--light-gray);
@@ -837,7 +1006,9 @@
             transition: color 0.3s;
         }
 
-        .exit-popup-close:hover { color: var(--white); }
+        .exit-popup-close:hover {
+            color: var(--white);
+        }
 
         .exit-popup h3 {
             font-size: 28px;
@@ -851,38 +1022,100 @@
             margin-bottom: 25px;
         }
 
-        .exit-popup .btn { margin-bottom: 15px; }
+        .exit-popup .btn {
+            margin-bottom: 15px;
+        }
 
         .exit-popup .popup-note {
             font-size: 12px;
             color: var(--light-gray);
         }
 
+        /* RESPONSIVE */
         @media (max-width: 968px) {
-            .hero-content { grid-template-columns: 1fr; gap: 40px; }
-            .hero-text h1 { font-size: 36px; }
-            .hero-subtitle { font-size: 18px; }
-            .advantages-grid { grid-template-columns: 1fr; }
-            .steps-grid { grid-template-columns: repeat(2, 1fr); }
-            .steps-grid::before { display: none; }
-            .trust-items { grid-template-columns: repeat(2, 1fr); }
-            .contacts-grid { grid-template-columns: 1fr; }
-            .section-title { font-size: 32px; }
-            .buy-grid { grid-template-columns: 1fr; }
-            .messengers-toggle { width: 58px; height: 58px; }
-            .header-phone { padding: 8px 15px; font-size: 14px; }
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid::before {
+                display: none;
+            }
+
+            .trust-items {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .buy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .messengers-toggle {
+                width: 58px;
+                height: 58px;
+            }
+
+            .header-phone {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
         }
 
         @media (max-width: 600px) {
-            .hero-text h1 { font-size: 28px; }
-            .hero-form { padding: 25px; }
-            .trust-items { grid-template-columns: 1fr 1fr; gap: 15px; }
-            .trust-number { font-size: 32px; }
-            .steps-grid { grid-template-columns: 1fr; }
-            .header-phone span { display: none; }
-            section { padding: 50px 0; }
+            .hero-text h1 {
+                font-size: 28px;
+            }
 
-            /* Мобильная круглая кнопка "Позвонить" слева снизу */
+            .hero-form {
+                padding: 25px;
+            }
+
+            .trust-items {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+
+            .trust-number {
+                font-size: 32px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-phone span {
+                display: none;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            /* МОБИЛЬНАЯ КРУГЛАЯ КНОПКА ПОЗВОНИТЬ - СЛЕВА СНИЗУ */
             .call-button-wrapper {
                 display: block;
                 position: fixed;
@@ -894,7 +1127,8 @@
             }
 
             .call-button {
-                width: 56px; height: 56px;
+                width: 56px;
+                height: 56px;
                 padding: 0;
                 border-radius: 50%;
                 justify-content: center;
@@ -905,7 +1139,8 @@
             }
 
             .call-button .call-icon {
-                width: 56px; height: 56px;
+                width: 56px;
+                height: 56px;
                 background: transparent;
                 display: flex;
                 align-items: center;
@@ -913,41 +1148,62 @@
             }
 
             .call-button .call-icon svg {
-                width: 26px; height: 26px;
+                width: 26px;
+                height: 26px;
                 fill: white;
             }
 
-            .call-button .call-text { display: none; }
+            .call-button .call-text {
+                display: none;
+            }
 
+            /* Панель мессенджеров — справа */
             .messengers-panel {
                 bottom: 15px;
                 right: 15px;
                 z-index: 10001;
             }
 
-            .messenger-btn .label { display: none; }
+            .messenger-btn .label {
+                display: none;
+            }
 
             .messenger-btn {
-                width: 50px; height: 50px;
+                width: 50px;
+                height: 50px;
                 padding: 0;
                 border-radius: 50%;
                 justify-content: center;
                 align-items: center;
             }
 
-            .messenger-btn svg { width: 24px; height: 24px; }
-
-            /* Мобильная кнопка "Позвонить" в панели - круглая с трубкой */
-            .messenger-btn.phone .phone-icon {
-                display: block;
-                width: 24px; height: 24px;
+            .messenger-btn svg {
+                width: 24px;
+                height: 24px;
             }
 
-            .messenger-btn.phone .phone-number-desktop { display: none; }
-            .messenger-btn.phone .label { display: none; }
+            /* Мобильная кнопка "Позвонить" в панели мессенджеров - круглая с трубкой */
+            .messenger-btn.phone .phone-icon {
+                display: block;
+                width: 24px;
+                height: 24px;
+            }
 
-            .exit-popup { padding: 25px; }
-            .exit-popup h3 { font-size: 22px; }
+            .messenger-btn.phone .phone-number-desktop {
+                display: none;
+            }
+
+            .messenger-btn.phone .label {
+                display: none;
+            }
+
+            .exit-popup {
+                padding: 25px;
+            }
+
+            .exit-popup h3 {
+                font-size: 22px;
+            }
         }
 
         .success-message {
@@ -1038,10 +1294,22 @@
     <div class="trust-bar">
         <div class="container">
             <div class="trust-items">
-                <div class="trust-item"><div class="trust-number">500+</div><div class="trust-label">Выкупленных авто</div></div>
-                <div class="trust-item"><div class="trust-number">1 час</div><div class="trust-label">Среднее время сделки</div></div>
-                <div class="trust-item"><div class="trust-number">95%</div><div class="trust-label">От рыночной цены</div></div>
-                <div class="trust-item"><div class="trust-number">7/7</div><div class="trust-label">Работаем без выходных</div></div>
+                <div class="trust-item">
+                    <div class="trust-number">500+</div>
+                    <div class="trust-label">Выкупленных авто</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-number">1 час</div>
+                    <div class="trust-label">Среднее время сделки</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-number">95%</div>
+                    <div class="trust-label">От рыночной цены</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-number">7/7</div>
+                    <div class="trust-label">Работаем без выходных</div>
+                </div>
             </div>
         </div>
     </div>
@@ -1052,14 +1320,40 @@
             <h2 class="section-title">Почему <span>выбирают нас</span></h2>
             <p class="section-subtitle">Работаем честно, быстро и без посредников</p>
             <div class="advantages-grid">
-                <div class="advantage-card"><div class="advantage-icon">⚡</div><h3>Деньги сразу</h3><p>Наличные или перевод на карту в течение 30 минут после оформления сделки.</p></div>
-                <div class="advantage-card"><div class="advantage-icon">🚗</div><h3>Бесплатный выезд</h3><p>Приедем в любой район Москвы и МО. Оценщик на месте за 15 минут.</p></div>
-                <div class="advantage-card"><div class="advantage-icon">📋</div><h3>Оформление на месте</h3><p>Все документы оформляем сами. Вы только подписываете договор.</p></div>
-                <div class="advantage-card"><div class="advantage-icon">🔧</div><h3>Любое состояние</h3><p>После ДТП, битые, не на ходу. Бесплатный эвакуатор.</p></div>
-                <div class="advantage-card"><div class="advantage-icon">💰</div><h3>Честная цена</h3><p>До 95% от рынка. Без торга после оценки.</p></div>
-                <div class="advantage-card"><div class="advantage-icon">🕐</div><h3>Работаем 7 дней</h3><p>Без выходных. В удобное для вас время.</p></div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">⚡</div>
+                    <h3>Деньги сразу</h3>
+                    <p>Наличные или перевод на карту в течение 30 минут после оформления сделки.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🚗</div>
+                    <h3>Бесплатный выезд</h3>
+                    <p>Приедем в любой район Москвы и МО. Оценщик на месте за 15 минут.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">📋</div>
+                    <h3>Оформление на месте</h3>
+                    <p>Все документы оформляем сами. Вы только подписываете договор.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🔧</div>
+                    <h3>Любое состояние</h3>
+                    <p>После ДТП, битые, не на ходу. Бесплатный эвакуатор.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">💰</div>
+                    <h3>Честная цена</h3>
+                    <p>До 95% от рынка. Без торга после оценки.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🕐</div>
+                    <h3>Работаем 7 дней</h3>
+                    <p>Без выходных. В удобное для вас время.</p>
+                </div>
             </div>
-            <div class="section-cta"><a href="#leadForm" class="btn btn-primary" onclick="scrollToForm(event)">Получить оценку бесплатно</a></div>
+            <div class="section-cta">
+                <a href="#leadForm" class="btn btn-primary" onclick="scrollToForm(event)">Получить оценку бесплатно</a>
+            </div>
         </div>
     </section>
 
@@ -1069,12 +1363,30 @@
             <h2 class="section-title">Как мы <span>работаем</span></h2>
             <p class="section-subtitle">4 простых шага от заявки до денег</p>
             <div class="steps-grid">
-                <div class="step-card"><div class="step-number">1</div><h3>Заявка</h3><p>Оставьте заявку или позвоните</p></div>
-                <div class="step-card"><div class="step-number">2</div><h3>Оценка</h3><p>Выезд бесплатно. Цена за 15 минут</p></div>
-                <div class="step-card"><div class="step-number">3</div><h3>Оформление</h3><p>Документы на месте</p></div>
-                <div class="step-card"><div class="step-number">4</div><h3>Оплата</h3><p>Деньги сразу наличными или на карту</p></div>
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Заявка</h3>
+                    <p>Оставьте заявку или позвоните</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Оценка</h3>
+                    <p>Выезд бесплатно. Цена за 15 минут</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Оформление</h3>
+                    <p>Документы на месте</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Оплата</h3>
+                    <p>Деньги сразу наличными или на карту</p>
+                </div>
             </div>
-            <div class="section-cta"><a href="#leadForm" class="btn btn-primary" onclick="scrollToForm(event)">Оставить заявку</a></div>
+            <div class="section-cta">
+                <a href="#leadForm" class="btn btn-primary" onclick="scrollToForm(event)">Оставить заявку</a>
+            </div>
         </div>
     </section>
 
@@ -1084,16 +1396,42 @@
             <h2 class="section-title">Какие авто <span>выкупаем</span></h2>
             <p class="section-subtitle">Любые марки, модели и состояния</p>
             <div class="buy-grid">
-                <div class="buy-item"><span class="buy-item-icon">🚘</span><span>Легковые любых марок</span></div>
-                <div class="buy-item"><span class="buy-item-icon">🚙</span><span>Внедорожники и кроссоверы</span></div>
-                <div class="buy-item"><span class="buy-item-icon">🚐</span><span>Минивэны и коммерческие</span></div>
-                <div class="buy-item"><span class="buy-item-icon">💥</span><span>После ДТП и аварий</span></div>
-                <div class="buy-item"><span class="buy-item-icon">🔧</span><span>С неисправностями</span></div>
-                <div class="buy-item"><span class="buy-item-icon">🚫</span><span>Не на ходу (эвакуатор бесплатно)</span></div>
-                <div class="buy-item"><span class="buy-item-icon">📄</span><span>С пробегом и без</span></div>
-                <div class="buy-item"><span class="buy-item-icon">⚠️</span><span>С ограничениями и кредитами</span></div>
+                <div class="buy-item">
+                    <span class="buy-item-icon">🚘</span>
+                    <span>Легковые любых марок</span>
+                </div>
+                <div class="buy-item">
+                    <span class="buy-item-icon">🚙</span>
+                    <span>Внедорожники и кроссоверы</span>
+                </div>
+                <div class="buy-item">
+                    <span class="buy-item-icon">🚐</span>
+                    <span>Минивэны и коммерческие</span>
+                </div>
+                <div class="buy-item">
+                    <span class="buy-item-icon">💥</span>
+                    <span>После ДТП и аварий</span>
+                </div>
+                <div class="buy-item">
+                    <span class="buy-item-icon">🔧</span>
+                    <span>С неисправностями</span>
+                </div>
+                <div class="buy-item">
+                    <span class="buy-item-icon">🚫</span>
+                    <span>Не на ходу (эвакуатор бесплатно)</span>
+                </div>
+                <div class="buy-item">
+                    <span class="buy-item-icon">📄</span>
+                    <span>С пробегом и без</span>
+                </div>
+                <div class="buy-item">
+                    <span class="buy-item-icon">⚠️</span>
+                    <span>С ограничениями и кредитами</span>
+                </div>
             </div>
-            <div class="section-cta"><a href="#leadForm" class="btn btn-primary" onclick="scrollToForm(event)">Узнать цену моего авто</a></div>
+            <div class="section-cta">
+                <a href="#leadForm" class="btn btn-primary" onclick="scrollToForm(event)">Узнать цену моего авто</a>
+            </div>
         </div>
     </section>
 
@@ -1103,14 +1441,34 @@
             <h2 class="section-title">Частые <span>вопросы</span></h2>
             <p class="section-subtitle">Отвечаем на всё, что важно знать</p>
             <div class="faq-list">
-                <div class="faq-item"><div class="faq-question">Сколько времени занимает сделка?</div><div class="faq-answer">От 30 минут до 1 часа. Если документы в порядке — всё оформляем за 30 минут.</div></div>
-                <div class="faq-item"><div class="faq-question">Как определяется цена?</div><div class="faq-answer">Оценщик учитывает марку, год, пробег, состояние. Называем цену сразу после осмотра — без торга.</div></div>
-                <div class="faq-item"><div class="faq-question">Выкупаете битые авто?</div><div class="faq-answer">Да, после ДТП, с повреждениями, неисправные. Если не на ходу — бесплатный эвакуатор.</div></div>
-                <div class="faq-item"><div class="faq-question">Какие документы нужны?</div><div class="faq-answer">Паспорт и ПТС (или ЭПТС). Если в кредите — помогаем с погашением.</div></div>
-                <div class="faq-item"><div class="faq-question">В каких районах работаете?</div><div class="faq-answer">Москва и вся МО. Выезжаем в любой район. Также Владимирская область по договоренности.</div></div>
-                <div class="faq-item"><div class="faq-question">Как происходит оплата?</div><div class="faq-answer">Наличными или на карту сразу после подписания договора. В течение 30 минут.</div></div>
+                <div class="faq-item">
+                    <div class="faq-question">Сколько времени занимает сделка?</div>
+                    <div class="faq-answer">От 30 минут до 1 часа. Если документы в порядке — всё оформляем за 30 минут.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Как определяется цена?</div>
+                    <div class="faq-answer">Оценщик учитывает марку, год, пробег, состояние. Называем цену сразу после осмотра — без торга.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Выкупаете битые авто?</div>
+                    <div class="faq-answer">Да, после ДТП, с повреждениями, неисправные. Если не на ходу — бесплатный эвакуатор.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Какие документы нужны?</div>
+                    <div class="faq-answer">Паспорт и ПТС (или ЭПТС). Если в кредите — помогаем с погашением.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">В каких районах работаете?</div>
+                    <div class="faq-answer">Москва и вся МО. Выезжаем в любой район. Также Владимирская область по договоренности.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Как происходит оплата?</div>
+                    <div class="faq-answer">Наличными или на карту сразу после подписания договора. В течение 30 минут.</div>
+                </div>
             </div>
-            <div class="section-cta"><a href="#leadForm" class="btn btn-primary" onclick="scrollToForm(event)">Задать свой вопрос</a></div>
+            <div class="section-cta">
+                <a href="#leadForm" class="btn btn-primary" onclick="scrollToForm(event)">Задать свой вопрос</a>
+            </div>
         </div>
     </section>
 
@@ -1122,20 +1480,50 @@
             <div class="contacts-grid">
                 <div class="contact-buttons">
                     <a href="tel:+79105541581" class="contact-btn phone" onclick="ym(114985259,'reachGoal','phone_click'); return true;">
-                        <span class="contact-btn-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
-                        <div><div>Позвонить</div><div style="font-size: 14px; opacity: 0.8;">+7 (910) 554-15-81</div></div>
+                        <span class="contact-btn-icon">
+                            <svg viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </span>
+                        <div>
+                            <div>Позвонить</div>
+                            <div style="font-size: 14px; opacity: 0.8;">+7 (910) 554-15-81</div>
+                        </div>
                     </a>
                     <a href="https://wa.me/79105541581" target="_blank" class="contact-btn whatsapp" onclick="ym(114985259,'reachGoal','whatsapp_click'); return true;">
-                        <span class="contact-btn-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
-                        <div><div>Написать в WhatsApp</div><div style="font-size: 14px; opacity: 0.8;">Ответим за 2 минуты</div></div>
+                        <span class="contact-btn-icon">
+                            <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </span>
+                        <div>
+                            <div>Написать в WhatsApp</div>
+                            <div style="font-size: 14px; opacity: 0.8;">Ответим за 2 минуты</div>
+                        </div>
                     </a>
                     <a href="https://t.me/Potemkin_auto" target="_blank" class="contact-btn telegram" onclick="ym(114985259,'reachGoal','telegram_click'); return true;">
-                        <span class="contact-btn-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>
-                        <div><div>Написать в Telegram</div><div style="font-size: 14px; opacity: 0.8;">@Potemkin_auto</div></div>
+                        <span class="contact-btn-icon">
+                            <svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        </span>
+                        <div>
+                            <div>Написать в Telegram</div>
+                            <div style="font-size: 14px; opacity: 0.8;">@Potemkin_auto</div>
+                        </div>
                     </a>
                     <a href="https://max.ru/u/f9LHodD0cOKY4RQ5_oeg196foSWDK_UBxaVscIC9Fz8K0z_lUR5OW4P_3HA" target="_blank" class="contact-btn max" onclick="ym(114985259,'reachGoal','max_click'); return true;">
-                        <span class="contact-btn-icon"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="maxGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#maxGrad)"/><path d="M32 14c-10 0-18 8-18 18 0 3 0.5 6 1.5 9l1 4c0.3 1.2 1.5 1.8 2.7 1.5 3-0.8 5.5-2 7.5-3.5 1.7 1 3.7 1.5 5.8 1.5 10 0 18-8 18-18S42 14 32 14z" fill="white"/><circle cx="34" cy="32" r="7" fill="url(#maxGrad)"/></svg></span>
-                        <div><div>Написать в MAX</div><div style="font-size: 14px; opacity: 0.8;">Быстрый ответ</div></div>
+                        <span class="contact-btn-icon">
+                            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="maxGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#3B82F6"/>
+                                        <stop offset="100%" stop-color="#8B5CF6"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="64" height="64" rx="14" fill="url(#maxGrad)"/>
+                                <path d="M32 14c-10 0-18 8-18 18 0 3 0.5 6 1.5 9l1 4c0.3 1.2 1.5 1.8 2.7 1.5 3-0.8 5.5-2 7.5-3.5 1.7 1 3.7 1.5 5.8 1.5 10 0 18-8 18-18S42 14 32 14z" fill="white"/>
+                                <circle cx="34" cy="32" r="7" fill="url(#maxGrad)"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <div>Написать в MAX</div>
+                            <div style="font-size: 14px; opacity: 0.8;">Быстрый ответ</div>
+                        </div>
                     </a>
                 </div>
                 <div class="contact-info">
@@ -1144,7 +1532,9 @@
                     <p>🕐 <strong>Ежедневно</strong><br>с 08:00 до 22:00</p>
                     <p>📞 <strong>Телефон</strong><br>+7 (910) 554-15-81</p>
                     <p>✉️ <strong>Telegram</strong><br>@Potemkin_auto</p>
-                    <p style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: var(--primary); font-weight: 600;">⚡ Выезд оценщика — бесплатно в день обращения</p>
+                    <p style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: var(--primary); font-weight: 600;">
+                        ⚡ Выезд оценщика — бесплатно в день обращения
+                    </p>
                 </div>
             </div>
         </div>
@@ -1160,8 +1550,13 @@
     <!-- КНОПКА ПОЗВОНИТЬ (круглая на мобильных, скрыта на десктопе) -->
     <div class="call-button-wrapper">
         <a href="tel:+79105541581" class="call-button" onclick="ym(114985259,'reachGoal','phone_click'); return true;">
-            <span class="call-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
-            <span class="call-text"><span class="call-title">Позвонить сейчас</span><span class="call-subtitle">Ответ за 30 секунд</span></span>
+            <span class="call-icon">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </span>
+            <span class="call-text">
+                <span class="call-title">Позвонить сейчас</span>
+                <span class="call-subtitle">Ответ за 30 секунд</span>
+            </span>
         </a>
     </div>
 
@@ -1177,7 +1572,17 @@
                 <span class="label">Telegram</span>
             </a>
             <a href="https://max.ru/u/f9LHodD0cOKY4RQ5_oeg196foSWDK_UBxaVscIC9Fz8K0z_lUR5OW4P_3HA" target="_blank" class="messenger-btn max" onclick="ym(114985259,'reachGoal','max_click'); return true;">
-                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="maxGrad2" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#maxGrad2)"/><path d="M32 14c-10 0-18 8-18 18 0 3 0.5 6 1.5 9l1 4c0.3 1.2 1.5 1.8 2.7 1.5 3-0.8 5.5-2 7.5-3.5 1.7 1 3.7 1.5 5.8 1.5 10 0 18-8 18-18S42 14 32 14z" fill="white"/><circle cx="34" cy="32" r="7" fill="url(#maxGrad2)"/></svg>
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="maxGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#3B82F6"/>
+                            <stop offset="100%" stop-color="#8B5CF6"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="14" fill="url(#maxGrad2)"/>
+                    <path d="M32 14c-10 0-18 8-18 18 0 3 0.5 6 1.5 9l1 4c0.3 1.2 1.5 1.8 2.7 1.5 3-0.8 5.5-2 7.5-3.5 1.7 1 3.7 1.5 5.8 1.5 10 0 18-8 18-18S42 14 32 14z" fill="white"/>
+                    <circle cx="34" cy="32" r="7" fill="url(#maxGrad2)"/>
+                </svg>
                 <span class="label">MAX</span>
             </a>
             <a href="tel:+79105541581" class="messenger-btn phone" onclick="ym(114985259,'reachGoal','phone_click'); return true;">
@@ -1187,7 +1592,10 @@
             </a>
         </div>
         <button class="messengers-toggle" id="messengersToggle" aria-label="Открыть мессенджеры">
-            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/><path d="M7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>
+            <svg viewBox="0 0 24 24">
+                <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/>
+                <path d="M7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/>
+            </svg>
         </button>
     </div>
 
@@ -1203,19 +1611,19 @@
     </div>
 
     <script>
-        // ===== ДАННЫЕ =====
+        // Данные Telegram-бота
         const BOT_TOKEN = '9266715310:AAFsGx8kNsgyYnfjZIxeosVy6b1hYoA4HAI';
         const CHAT_ID = '682583360';
-        const FORM_EMAIL = 'potemk1n.anton97@yandex.ru';
 
-        // ===== СКРОЛЛ ХЕДЕРА =====
         window.addEventListener('scroll', function() {
             const header = document.getElementById('header');
-            if (window.scrollY > 100) header.classList.add('scrolled');
-            else header.classList.remove('scrolled');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
         });
 
-        // ===== ПАНЕЛЬ МЕССЕНДЖЕРОВ =====
         const messengersToggle = document.getElementById('messengersToggle');
         const messengersList = document.getElementById('messengersList');
 
@@ -1239,25 +1647,26 @@
             }
         });
 
-        // ===== FAQ =====
         document.querySelectorAll('.faq-question').forEach(question => {
             question.addEventListener('click', () => {
                 const item = question.parentElement;
                 const isActive = item.classList.contains('active');
                 document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-                if (!isActive) item.classList.add('active');
+                if (!isActive) {
+                    item.classList.add('active');
+                }
             });
         });
 
-        // ===== СКРОЛЛ К ФОРМЕ =====
         function scrollToForm(e) {
             e.preventDefault();
             const form = document.getElementById('leadForm');
             form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            setTimeout(() => document.getElementById('phone').focus(), 500);
+            setTimeout(() => {
+                document.getElementById('phone').focus();
+            }, 500);
         }
 
-        // ===== ОТПРАВКА ФОРМЫ (БЕЗ ЗАВИСАНИЙ) =====
         async function submitForm(e) {
             e.preventDefault();
             
@@ -1265,102 +1674,62 @@
             const brand = document.getElementById('carBrand').value;
             const submitBtn = document.querySelector('#leadForm .btn-primary');
 
-            // Валидация
             const phoneClean = phone.replace(/\D/g, '');
             if (phoneClean.length < 11) {
                 document.getElementById('phone').classList.add('error');
-                setTimeout(() => document.getElementById('phone').classList.remove('error'), 500);
+                setTimeout(() => {
+                    document.getElementById('phone').classList.remove('error');
+                }, 500);
                 return;
             }
 
-            // МГНОВЕННО показываем успех — не ждём сервер!
             const originalText = submitBtn.textContent;
-            submitBtn.textContent = '✅ Отправлено!';
-            submitBtn.style.background = '#25d366';
-            
-            document.getElementById('successMessage').classList.add('show');
-            if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_submit');
+            submitBtn.textContent = '⏳ Отправка...';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
 
-            // Очищаем форму сразу
+            const text = `🚗 Новая заявка!\n\n📞 ${phone}\n🚙 ${brand || 'Не указано'}\n⏰ ${new Date().toLocaleString('ru-RU')}`;
+            
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 5000);
+                
+                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: CHAT_ID, text: text }),
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+            } catch (error) {
+                console.error('Ошибка отправки в Telegram:', error);
+            }
+
+            document.getElementById('successMessage').classList.add('show');
+            
+            if (typeof ym !== 'undefined') {
+                ym(114985259, 'reachGoal', 'form_submit');
+            }
+
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = '1';
+
             document.getElementById('phone').value = '';
             document.getElementById('carBrand').value = '';
 
-            // Возвращаем кнопку через 3 секунды
             setTimeout(() => {
-                submitBtn.textContent = originalText;
-                submitBtn.style.background = '';
-                submitBtn.disabled = false;
-                submitBtn.style.opacity = '1';
                 document.getElementById('successMessage').classList.remove('show');
-            }, 3000);
-
-            // ===== ОТПРАВКА В ФОНЕ (не блокирует пользователя) =====
-            const time = new Date().toLocaleString('ru-RU');
-            const text = `🚗 Новая заявка!\n\n📞 ${phone}\n🚙 ${brand || 'Не указано'}\n⏰ ${time}`;
-
-            Promise.allSettled([
-                // Канал 1: Email через FormSubmit (таймаут 4 сек)
-                (async () => {
-                    try {
-                        const controller = new AbortController();
-                        const timeoutId = setTimeout(() => controller.abort(), 4000);
-                        
-                        const formData = new FormData();
-                        formData.append('name', brand || 'Не указано');
-                        formData.append('phone', phone);
-                        formData.append('message', `Заявка с сайта Potemkin Auto. Время: ${time}`);
-                        formData.append('_subject', '🚗 Новая заявка!');
-                        formData.append('_captcha', 'false');
-                        
-                        await fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
-                            method: 'POST',
-                            body: formData,
-                            signal: controller.signal
-                        });
-                        clearTimeout(timeoutId);
-                        console.log('✅ Email отправлен');
-                    } catch (e) {
-                        console.warn('⚠️ Email не отправлен:', e.message);
-                        saveLeadLocally(phone, brand, time);
-                    }
-                })(),
-                
-                // Канал 2: Telegram (таймаут 5 сек)
-                (async () => {
-                    try {
-                        const controller = new AbortController();
-                        const timeoutId = setTimeout(() => controller.abort(), 5000);
-                        
-                        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ chat_id: CHAT_ID, text: text }),
-                            signal: controller.signal
-                        });
-                        clearTimeout(timeoutId);
-                        console.log('✅ Telegram отправлен');
-                    } catch (e) {
-                        console.warn('⚠️ Telegram не отправлен:', e.message);
-                    }
-                })()
-            ]);
+            }, 5000);
         }
 
-        // Сохранение заявки локально при ошибке
-        function saveLeadLocally(phone, brand, time) {
-            try {
-                const saved = JSON.parse(localStorage.getItem('savedLeads') || '[]');
-                saved.push({ phone, brand, time: new Date().toISOString(), sent: false });
-                localStorage.setItem('savedLeads', JSON.stringify(saved));
-                console.log('💾 Заявка сохранена локально');
-            } catch (e) {}
-        }
-
-        // ===== МАСКА ТЕЛЕФОНА =====
         document.getElementById('phone').addEventListener('input', function(e) {
             let value = e.target.value.replace(/\D/g, '');
             if (value.length > 0) {
-                if (value[0] === '7' || value[0] === '8') value = value.substring(1);
+                if (value[0] === '7' || value[0] === '8') {
+                    value = value.substring(1);
+                }
                 let formatted = '+7';
                 if (value.length > 0) formatted += ' (' + value.substring(0, 3);
                 if (value.length >= 3) formatted += ') ' + value.substring(3, 6);
@@ -1370,14 +1739,15 @@
             }
         });
 
-        // ===== EXIT-INTENT POPUP =====
         let exitPopupShown = false;
         
         document.addEventListener('mouseout', function(e) {
             if (!exitPopupShown && e.clientY < 0) {
                 exitPopupShown = true;
                 document.getElementById('exitPopup').classList.add('show');
-                if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'exit_popup_show');
+                if (typeof ym !== 'undefined') {
+                    ym(114985259, 'reachGoal', 'exit_popup_show');
+                }
             }
         });
 
@@ -1386,61 +1756,9 @@
         }
 
         document.getElementById('exitPopup').addEventListener('click', function(e) {
-            if (e.target === this) closeExitPopup();
-        });
-
-        // ===== АВТООТПРАВКА СОХРАНЁННЫХ ЗАЯВОК ПРИ ЗАГРУЗКЕ =====
-        window.addEventListener('load', () => {
-            setTimeout(async () => {
-                try {
-                    const saved = JSON.parse(localStorage.getItem('savedLeads') || '[]');
-                    if (saved.length === 0) return;
-                    
-                    console.log(`📤 Отправляю ${saved.length} сохранённых заявок...`);
-                    const stillFailed = [];
-                    
-                    for (const lead of saved) {
-                        if (lead.sent) continue;
-                        const text = `🚗 ЗАЯВКА С ЗАДЕРЖКОЙ!\n\n📞 ${lead.phone}\n🚙 ${lead.brand || 'Не указано'}\n⏰ ${new Date(lead.time).toLocaleString('ru-RU')}`;
-                        
-                        let sent = false;
-                        
-                        try {
-                            const fd = new FormData();
-                            fd.append('name', lead.brand || '');
-                            fd.append('phone', lead.phone);
-                            fd.append('_subject', '🚗 Заявка с задержкой!');
-                            fd.append('_captcha', 'false');
-                            const controller = new AbortController();
-                            const timeoutId = setTimeout(() => controller.abort(), 4000);
-                            const resp = await fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
-                                method: 'POST', body: fd, signal: controller.signal
-                            });
-                            clearTimeout(timeoutId);
-                            if (resp.ok) sent = true;
-                        } catch (e) {}
-                        
-                        if (!sent) {
-                            try {
-                                const controller = new AbortController();
-                                const timeoutId = setTimeout(() => controller.abort(), 5000);
-                                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-                                    method: 'POST',
-                                    headers: { 'Content-Type': 'application/json' },
-                                    body: JSON.stringify({ chat_id: CHAT_ID, text: text }),
-                                    signal: controller.signal
-                                });
-                                clearTimeout(timeoutId);
-                                sent = true;
-                            } catch (e) {}
-                        }
-                        
-                        if (!sent) stillFailed.push(lead);
-                    }
-                    
-                    localStorage.setItem('savedLeads', JSON.stringify(stillFailed));
-                } catch (e) {}
-            }, 3000);
+            if (e.target === this) {
+                closeExitPopup();
+            }
         });
     </script>
 
