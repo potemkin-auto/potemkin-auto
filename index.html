@@ -939,6 +939,21 @@
             letter-spacing: 0.5px;
         }
 
+        /* Стили для кнопки "Позвонить" в панели мессенджеров */
+        .messenger-btn.phone .phone-icon {
+            display: none;
+        }
+
+        .messenger-btn.phone .phone-number-desktop {
+            display: inline;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .messenger-btn.phone .label {
+            display: none;
+        }
+
         /* EXIT-INTENT POPUP */
         .exit-popup-overlay {
             position: fixed;
@@ -1100,7 +1115,7 @@
                 padding: 50px 0;
             }
 
-            /* МОБИЛЬНАЯ КНОПКА ПОЗВОНИТЬ — ВИДНА ТОЛЬКО НА МОБИЛЬНЫХ */
+            /* МОБИЛЬНАЯ КРУГЛАЯ КНОПКА ПОЗВОНИТЬ - СЛЕВА СНИЗУ */
             .call-button-wrapper {
                 display: block;
                 position: fixed;
@@ -1112,43 +1127,33 @@
             }
 
             .call-button {
-                width: auto;
-                height: auto;
-                padding: 10px 18px;
-                border-radius: 30px;
-                justify-content: flex-start;
+                width: 56px;
+                height: 56px;
+                padding: 0;
+                border-radius: 50%;
+                justify-content: center;
                 align-items: center;
-                gap: 8px;
-                font-size: 13px;
+                gap: 0;
+                font-size: 0;
                 animation: call-pulse 2s ease-in-out infinite;
             }
 
             .call-button .call-icon {
-                width: 28px;
-                height: 28px;
-                background: white;
-                border-radius: 50%;
-                flex-shrink: 0;
+                width: 56px;
+                height: 56px;
+                background: transparent;
+                display: flex;
+                align-items: center;
+                justify-content: center;
             }
 
             .call-button .call-icon svg {
-                width: 14px;
-                height: 14px;
-                fill: var(--primary);
+                width: 26px;
+                height: 26px;
+                fill: white;
             }
 
             .call-button .call-text {
-                display: flex;
-                flex-direction: column;
-                line-height: 1.1;
-            }
-
-            .call-button .call-title {
-                font-size: 13px;
-                font-weight: 700;
-            }
-
-            .call-button .call-subtitle {
                 display: none;
             }
 
@@ -1175,6 +1180,21 @@
             .messenger-btn svg {
                 width: 24px;
                 height: 24px;
+            }
+
+            /* Мобильная кнопка "Позвонить" в панели мессенджеров - круглая с трубкой */
+            .messenger-btn.phone .phone-icon {
+                display: block;
+                width: 24px;
+                height: 24px;
+            }
+
+            .messenger-btn.phone .phone-number-desktop {
+                display: none;
+            }
+
+            .messenger-btn.phone .label {
+                display: none;
             }
 
             .exit-popup {
@@ -1527,7 +1547,7 @@
         </div>
     </footer>
 
-    <!-- КНОПКА ПОЗВОНИТЬ (видна только на мобильных) -->
+    <!-- КНОПКА ПОЗВОНИТЬ (круглая на мобильных, скрыта на десктопе) -->
     <div class="call-button-wrapper">
         <a href="tel:+79105541581" class="call-button" onclick="ym(114985259,'reachGoal','phone_click'); return true;">
             <span class="call-icon">
@@ -1566,7 +1586,8 @@
                 <span class="label">MAX</span>
             </a>
             <a href="tel:+79105541581" class="messenger-btn phone" onclick="ym(114985259,'reachGoal','phone_click'); return true;">
-                <svg viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                <svg class="phone-icon" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                <span class="phone-number-desktop">+7 (910) 554-15-81</span>
                 <span class="label">Позвонить</span>
             </a>
         </div>
@@ -1646,7 +1667,6 @@
             }, 500);
         }
 
-        // ИСПРАВЛЕННАЯ ФУНКЦИЯ ОТПРАВКИ ФОРМЫ С ТАЙМАУТОМ
         async function submitForm(e) {
             e.preventDefault();
             
@@ -1654,7 +1674,6 @@
             const brand = document.getElementById('carBrand').value;
             const submitBtn = document.querySelector('#leadForm .btn-primary');
 
-            // Валидация телефона
             const phoneClean = phone.replace(/\D/g, '');
             if (phoneClean.length < 11) {
                 document.getElementById('phone').classList.add('error');
@@ -1664,18 +1683,16 @@
                 return;
             }
 
-            // Блокируем кнопку, показываем загрузку
             const originalText = submitBtn.textContent;
             submitBtn.textContent = '⏳ Отправка...';
             submitBtn.disabled = true;
             submitBtn.style.opacity = '0.7';
 
-            // Отправка в Telegram с таймаутом 5 секунд
             const text = `🚗 Новая заявка!\n\n📞 ${phone}\n🚙 ${brand || 'Не указано'}\n⏰ ${new Date().toLocaleString('ru-RU')}`;
             
             try {
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 секунд таймаут
+                const timeoutId = setTimeout(() => controller.abort(), 5000);
                 
                 await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
                     method: 'POST',
@@ -1687,27 +1704,21 @@
                 clearTimeout(timeoutId);
             } catch (error) {
                 console.error('Ошибка отправки в Telegram:', error);
-                // Не прерываем — всё равно показываем успех пользователю
             }
 
-            // Показываем успех
             document.getElementById('successMessage').classList.add('show');
             
-            // Отправка цели в Метрику
             if (typeof ym !== 'undefined') {
                 ym(114985259, 'reachGoal', 'form_submit');
             }
 
-            // Возвращаем кнопку в исходное состояние
             submitBtn.textContent = originalText;
             submitBtn.disabled = false;
             submitBtn.style.opacity = '1';
 
-            // Очищаем форму
             document.getElementById('phone').value = '';
             document.getElementById('carBrand').value = '';
 
-            // Скрываем сообщение об успехе через 5 секунд
             setTimeout(() => {
                 document.getElementById('successMessage').classList.remove('show');
             }, 5000);
