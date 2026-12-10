@@ -881,6 +881,11 @@
             .header-phone span { display: none; }
             section { padding: 50px 0; }
 
+            /* Уменьшаем шрифт placeholder на мобильных */
+            #carBrand::placeholder {
+                font-size: 13px;
+            }
+
             .call-button-wrapper {
                 display: block;
                 position: fixed;
@@ -1038,7 +1043,7 @@
                 <div class="trust-item"><div class="trust-number">500+</div><div class="trust-label">Выкупленных авто</div></div>
                 <div class="trust-item"><div class="trust-number">1 час</div><div class="trust-label">Среднее время сделки</div></div>
                 <div class="trust-item"><div class="trust-number">95%</div><div class="trust-label">От рыночной цены</div></div>
-                <div class="trust-item"><div class="trust-number">7/7</div><div class="trust-label">Работаем без выходных</div></div>
+                <div class="trust-item"><div class="trust-number">7/0</div><div class="trust-label">Работаем без выходных</div></div>
             </div>
         </div>
     </div>
@@ -1053,7 +1058,7 @@
                 <div class="advantage-card"><div class="advantage-icon">🚗</div><h3>Бесплатный выезд</h3><p>Приедем в любой район Москвы и МО. Оценщик на месте за 15 минут.</p></div>
                 <div class="advantage-card"><div class="advantage-icon">📋</div><h3>Оформление на месте</h3><p>Все документы оформляем сами. Вы только подписываете договор.</p></div>
                 <div class="advantage-card"><div class="advantage-icon">🔧</div><h3>Любое состояние</h3><p>После ДТП, битые, не на ходу. Бесплатный эвакуатор.</p></div>
-                <div class="advantage-card"><div class="advantage-icon">💰</div><h3>Честная цена</h3><p>До 95% от рынка. Без торга после оценки.</p></div>
+                <div class="advantage-card"><div class="advantage-icon">💰</div><h3>Честная цена</h3><p>До 95% от рыночной стоимости.</p></div>
                 <div class="advantage-card"><div class="advantage-icon">🕐</div><h3>Работаем 7 дней</h3><p>Без выходных. В удобное для вас время.</p></div>
             </div>
             <div class="section-cta"><a href="#leadForm" class="btn btn-primary" onclick="scrollToForm(event)">Получить оценку бесплатно</a></div>
@@ -1101,7 +1106,7 @@
             <p class="section-subtitle">Отвечаем на всё, что важно знать</p>
             <div class="faq-list">
                 <div class="faq-item"><div class="faq-question">Сколько времени занимает сделка?</div><div class="faq-answer">От 30 минут до 1 часа. Если документы в порядке — всё оформляем за 30 минут.</div></div>
-                <div class="faq-item"><div class="faq-question">Как определяется цена?</div><div class="faq-answer">Оценщик учитывает марку, год, пробег, состояние. Называем цену сразу после осмотра — без торга.</div></div>
+                <div class="faq-item"><div class="faq-question">Как определяется цена?</div><div class="faq-answer">Оценщик учитывает марку, год, пробег, состояние. Называем цену сразу после осмотра.</div></div>
                 <div class="faq-item"><div class="faq-question">Выкупаете битые авто?</div><div class="faq-answer">Да, после ДТП, с повреждениями, неисправные. Если не на ходу — бесплатный эвакуатор.</div></div>
                 <div class="faq-item"><div class="faq-question">Какие документы нужны?</div><div class="faq-answer">Паспорт и ПТС (или ЭПТС). Если в кредите — помогаем с погашением.</div></div>
                 <div class="faq-item"><div class="faq-question">В каких районах работаете?</div><div class="faq-answer">Москва и вся МО. Выезжаем в любой район. Также Владимирская область по договоренности.</div></div>
@@ -1253,34 +1258,34 @@
             setTimeout(() => document.getElementById('phone').focus(), 500);
         }
 
-        // ===== ФУНКЦИЯ ОТПРАВКИ В TELEGRAM =====
-       async function sendToTelegram(text) {
-    const WORKER_URL = 'https://potemkin-telegram-proxy.potemkineeeanton97.workers.dev';
-    const SECRET_KEY = 'potemkin-auto-secret-2026';
+        // ===== ОТПРАВКА В TELEGRAM ЧЕРЕЗ PROXY =====
+        async function sendToTelegram(text) {
+            const WORKER_URL = 'https://potemkin-telegram-proxy.potemkineeeanton97.workers.dev';
+            const SECRET_KEY = 'potemkin-auto-secret-2026';
 
-    const response = await fetch(WORKER_URL, {
-        method: 'POST',
-        headers: { 
-            'Content-Type': 'application/json',
-            'X-Secret-Key': SECRET_KEY
-        },
-        body: JSON.stringify({ text: text }),
-        keepalive: true
-    });
-    
-    if (!response.ok) {
-        throw new Error(`Proxy error: ${response.status}`);
-    }
-    
-    const result = await response.json();
-    if (result.success) {
-        console.log('✅ Заявка отправлена в Telegram через прокси');
-    } else {
-        throw new Error(result.error || 'Unknown error');
-    }
-    
-    return response;
-}
+            const response = await fetch(WORKER_URL, {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'X-Secret-Key': SECRET_KEY
+                },
+                body: JSON.stringify({ text: text }),
+                keepalive: true
+            });
+            
+            if (!response.ok) {
+                throw new Error(`Proxy error: ${response.status}`);
+            }
+            
+            const result = await response.json();
+            if (result.success) {
+                console.log('✅ Заявка отправлена в Telegram через прокси');
+            } else {
+                throw new Error(result.error || 'Unknown error');
+            }
+            
+            return response;
+        }
 
         // ===== СОХРАНЕНИЕ ЗАЯВКИ ЛОКАЛЬНО =====
         function saveLeadLocally(phone, brand, time) {
@@ -1319,6 +1324,7 @@
             // Очищаем форму
             document.getElementById('phone').value = '';
             document.getElementById('carBrand').value = '';
+            lastPhoneValue = '';
 
             // Возвращаем кнопку через 3 секунды
             setTimeout(() => {
@@ -1339,18 +1345,52 @@
             });
         }
 
-        // ===== МАСКА ТЕЛЕФОНА =====
+        // ===== УЛУЧШЕННАЯ МАСКА ТЕЛЕФОНА =====
+        let lastPhoneValue = '';
+        
         document.getElementById('phone').addEventListener('input', function(e) {
-            let value = e.target.value.replace(/\D/g, '');
-            if (value.length > 0) {
-                if (value[0] === '7' || value[0] === '8') value = value.substring(1);
-                let formatted = '+7';
-                if (value.length > 0) formatted += ' (' + value.substring(0, 3);
-                if (value.length >= 3) formatted += ') ' + value.substring(3, 6);
-                if (value.length >= 6) formatted += '-' + value.substring(6, 8);
-                if (value.length >= 8) formatted += '-' + value.substring(8, 10);
-                e.target.value = formatted;
+            const input = e.target;
+            const currentValue = input.value;
+            const isDeleting = currentValue.length < lastPhoneValue.length;
+
+            // При стирании — не применяем маску, даём пользователю свободно редактировать
+            if (isDeleting) {
+                lastPhoneValue = currentValue;
+                return;
             }
+
+            // Если поле очищено полностью
+            if (currentValue === '') {
+                lastPhoneValue = '';
+                return;
+            }
+
+            // При вводе — применяем маску
+            let value = currentValue.replace(/\D/g, '');
+
+            if (value.length === 0) {
+                input.value = '';
+                lastPhoneValue = '';
+                return;
+            }
+
+            // Убираем 7 или 8 в начале
+            if (value[0] === '7' || value[0] === '8') {
+                value = value.substring(1);
+            }
+
+            // Ограничиваем 10 цифрами
+            value = value.substring(0, 10);
+
+            // Форматируем
+            let formatted = '+7';
+            if (value.length > 0) formatted += ' (' + value.substring(0, 3);
+            if (value.length >= 3) formatted += ') ' + value.substring(3, 6);
+            if (value.length >= 6) formatted += '-' + value.substring(6, 8);
+            if (value.length >= 8) formatted += '-' + value.substring(8, 10);
+
+            input.value = formatted;
+            lastPhoneValue = formatted;
         });
 
         // ===== EXIT-INTENT POPUP =====
