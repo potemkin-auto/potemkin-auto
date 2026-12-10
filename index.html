@@ -6,7 +6,6 @@
     <title>Срочный выкуп авто в Москве и МО — Деньги за 1 час | Potemkin Auto</title>
     <meta name="description" content="Выкупим ваш автомобиль в Москве и Московской области за 1 час. Деньги сразу наличными или на карту. Бесплатная оценка и эвакуатор. Работаем 7 дней в неделю.">
     <meta name="keywords" content="выкуп авто Москва, срочный выкуп автомобилей, продать авто быстро, выкуп битых авто, автовыкуп МО">
-    
     <meta property="og:title" content="Выкупим ваш авто за 1 час — Деньги сразу">
     <meta property="og:description" content="Бесплатная оценка за 15 минут. До 95% от рыночной цены. Москва и МО.">
     <meta property="og:type" content="website">
@@ -1204,18 +1203,19 @@
     </div>
 
     <script>
-        // Данные Telegram-бота
+        // ===== ДАННЫЕ =====
         const BOT_TOKEN = '9266715310:AAFsGx8kNsgyYnfjZIxeosVy6b1hYoA4HAI';
         const CHAT_ID = '682583360';
-        // Email для FormSubmit
         const FORM_EMAIL = 'potemk1n.anton97@yandex.ru';
 
+        // ===== СКРОЛЛ ХЕДЕРА =====
         window.addEventListener('scroll', function() {
             const header = document.getElementById('header');
             if (window.scrollY > 100) header.classList.add('scrolled');
             else header.classList.remove('scrolled');
         });
 
+        // ===== ПАНЕЛЬ МЕССЕНДЖЕРОВ =====
         const messengersToggle = document.getElementById('messengersToggle');
         const messengersList = document.getElementById('messengersList');
 
@@ -1239,6 +1239,7 @@
             }
         });
 
+        // ===== FAQ =====
         document.querySelectorAll('.faq-question').forEach(question => {
             question.addEventListener('click', () => {
                 const item = question.parentElement;
@@ -1248,6 +1249,7 @@
             });
         });
 
+        // ===== СКРОЛЛ К ФОРМЕ =====
         function scrollToForm(e) {
             e.preventDefault();
             const form = document.getElementById('leadForm');
@@ -1255,7 +1257,7 @@
             setTimeout(() => document.getElementById('phone').focus(), 500);
         }
 
-        // ===== УЛУЧШЕННАЯ ФУНКЦИЯ ОТПРАВКИ С ТРЕМЯ КАНАЛАМИ =====
+        // ===== ОТПРАВКА ФОРМЫ (БЕЗ ЗАВИСАНИЙ) =====
         async function submitForm(e) {
             e.preventDefault();
             
@@ -1263,6 +1265,7 @@
             const brand = document.getElementById('carBrand').value;
             const submitBtn = document.querySelector('#leadForm .btn-primary');
 
+            // Валидация
             const phoneClean = phone.replace(/\D/g, '');
             if (phoneClean.length < 11) {
                 document.getElementById('phone').classList.add('error');
@@ -1270,94 +1273,90 @@
                 return;
             }
 
+            // МГНОВЕННО показываем успех — не ждём сервер!
             const originalText = submitBtn.textContent;
-            submitBtn.textContent = '⏳ Отправка...';
-            submitBtn.disabled = true;
-            submitBtn.style.opacity = '0.7';
-
-            const time = new Date().toLocaleString('ru-RU');
-            const text = `🚗 Новая заявка!\n\n📞 ${phone}\n🚙 ${brand || 'Не указано'}\n⏰ ${time}`;
-
-            // ===== КАНАЛ 1: FormSubmit на email (ОСНОВНОЙ, не блокируется AdBlock) =====
-            let emailSuccess = false;
-            try {
-                const formData = new FormData();
-                formData.append('name', brand || 'Не указано');
-                formData.append('phone', phone);
-                formData.append('message', `Заявка с сайта Potemkin Auto. Время: ${time}`);
-                formData.append('_subject', '🚗 Новая заявка с сайта!');
-                formData.append('_captcha', 'false');
-                formData.append('_template', 'table');
-
-                const response = await fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
-                    method: 'POST',
-                    body: formData
-                });
-                
-                if (response.ok) {
-                    emailSuccess = true;
-                    console.log('✅ Email отправлен через FormSubmit');
-                }
-            } catch (error) {
-                console.warn('⚠️ FormSubmit ошибка:', error);
-            }
-
-            // ===== КАНАЛ 2: Telegram (дополнительный, с повторной попыткой) =====
-            let telegramSuccess = false;
-            for (let attempt = 1; attempt <= 2; attempt++) {
-                try {
-                    const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 8000);
-                    
-                    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ chat_id: CHAT_ID, text: text }),
-                        signal: controller.signal
-                    });
-                    
-                    clearTimeout(timeoutId);
-                    if (response.ok) {
-                        telegramSuccess = true;
-                        console.log('✅ Telegram: заявка отправлена (попытка ' + attempt + ')');
-                        break;
-                    }
-                } catch (error) {
-                    console.warn('⚠️ Telegram попытка ' + attempt + ' не удалась:', error.message);
-                    if (attempt < 2) await new Promise(r => setTimeout(r, 1000));
-                }
-            }
-
-            // ===== КАНАЛ 3: Резерв в localStorage =====
-            if (!emailSuccess && !telegramSuccess) {
-                try {
-                    const saved = JSON.parse(localStorage.getItem('savedLeads') || '[]');
-                    saved.push({ phone, brand, time: new Date().toISOString(), sent: false });
-                    localStorage.setItem('savedLeads', JSON.stringify(saved));
-                    console.log('💾 Заявка сохранена локально (резерв)');
-                } catch (e) {}
-            }
-
-            // Показываем успех пользователю (в любом случае)
-            document.getElementById('successMessage').classList.add('show');
+            submitBtn.textContent = '✅ Отправлено!';
+            submitBtn.style.background = '#25d366';
             
-            if (typeof ym !== 'undefined') {
-                ym(114985259, 'reachGoal', 'form_submit');
-            }
+            document.getElementById('successMessage').classList.add('show');
+            if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_submit');
 
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-            submitBtn.style.opacity = '1';
-
+            // Очищаем форму сразу
             document.getElementById('phone').value = '';
             document.getElementById('carBrand').value = '';
 
+            // Возвращаем кнопку через 3 секунды
             setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.style.background = '';
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
                 document.getElementById('successMessage').classList.remove('show');
-            }, 5000);
+            }, 3000);
+
+            // ===== ОТПРАВКА В ФОНЕ (не блокирует пользователя) =====
+            const time = new Date().toLocaleString('ru-RU');
+            const text = `🚗 Новая заявка!\n\n📞 ${phone}\n🚙 ${brand || 'Не указано'}\n⏰ ${time}`;
+
+            Promise.allSettled([
+                // Канал 1: Email через FormSubmit (таймаут 4 сек)
+                (async () => {
+                    try {
+                        const controller = new AbortController();
+                        const timeoutId = setTimeout(() => controller.abort(), 4000);
+                        
+                        const formData = new FormData();
+                        formData.append('name', brand || 'Не указано');
+                        formData.append('phone', phone);
+                        formData.append('message', `Заявка с сайта Potemkin Auto. Время: ${time}`);
+                        formData.append('_subject', '🚗 Новая заявка!');
+                        formData.append('_captcha', 'false');
+                        
+                        await fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
+                            method: 'POST',
+                            body: formData,
+                            signal: controller.signal
+                        });
+                        clearTimeout(timeoutId);
+                        console.log('✅ Email отправлен');
+                    } catch (e) {
+                        console.warn('⚠️ Email не отправлен:', e.message);
+                        saveLeadLocally(phone, brand, time);
+                    }
+                })(),
+                
+                // Канал 2: Telegram (таймаут 5 сек)
+                (async () => {
+                    try {
+                        const controller = new AbortController();
+                        const timeoutId = setTimeout(() => controller.abort(), 5000);
+                        
+                        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ chat_id: CHAT_ID, text: text }),
+                            signal: controller.signal
+                        });
+                        clearTimeout(timeoutId);
+                        console.log('✅ Telegram отправлен');
+                    } catch (e) {
+                        console.warn('⚠️ Telegram не отправлен:', e.message);
+                    }
+                })()
+            ]);
         }
 
-        // Маска телефона
+        // Сохранение заявки локально при ошибке
+        function saveLeadLocally(phone, brand, time) {
+            try {
+                const saved = JSON.parse(localStorage.getItem('savedLeads') || '[]');
+                saved.push({ phone, brand, time: new Date().toISOString(), sent: false });
+                localStorage.setItem('savedLeads', JSON.stringify(saved));
+                console.log('💾 Заявка сохранена локально');
+            } catch (e) {}
+        }
+
+        // ===== МАСКА ТЕЛЕФОНА =====
         document.getElementById('phone').addEventListener('input', function(e) {
             let value = e.target.value.replace(/\D/g, '');
             if (value.length > 0) {
@@ -1371,7 +1370,7 @@
             }
         });
 
-        // Exit-intent popup
+        // ===== EXIT-INTENT POPUP =====
         let exitPopupShown = false;
         
         document.addEventListener('mouseout', function(e) {
@@ -1390,7 +1389,7 @@
             if (e.target === this) closeExitPopup();
         });
 
-        // ===== ОТПРАВКА СОХРАНЁННЫХ ЗАЯВОК ПРИ ЗАГРУЗКЕ СТРАНИЦЫ =====
+        // ===== АВТООТПРАВКА СОХРАНЁННЫХ ЗАЯВОК ПРИ ЗАГРУЗКЕ =====
         window.addEventListener('load', () => {
             setTimeout(async () => {
                 try {
@@ -1406,27 +1405,32 @@
                         
                         let sent = false;
                         
-                        // Пробуем email
                         try {
                             const fd = new FormData();
                             fd.append('name', lead.brand || '');
                             fd.append('phone', lead.phone);
                             fd.append('_subject', '🚗 Заявка с задержкой!');
                             fd.append('_captcha', 'false');
+                            const controller = new AbortController();
+                            const timeoutId = setTimeout(() => controller.abort(), 4000);
                             const resp = await fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
-                                method: 'POST', body: fd
+                                method: 'POST', body: fd, signal: controller.signal
                             });
+                            clearTimeout(timeoutId);
                             if (resp.ok) sent = true;
                         } catch (e) {}
                         
-                        // Пробуем Telegram
                         if (!sent) {
                             try {
+                                const controller = new AbortController();
+                                const timeoutId = setTimeout(() => controller.abort(), 5000);
                                 await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
                                     method: 'POST',
                                     headers: { 'Content-Type': 'application/json' },
-                                    body: JSON.stringify({ chat_id: CHAT_ID, text: text })
+                                    body: JSON.stringify({ chat_id: CHAT_ID, text: text }),
+                                    signal: controller.signal
                                 });
+                                clearTimeout(timeoutId);
                                 sent = true;
                             } catch (e) {}
                         }
