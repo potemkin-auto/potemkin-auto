@@ -1253,85 +1253,83 @@
             setTimeout(() => document.getElementById('phone').focus(), 500);
         }
 
-        // ===== ОТПРАВКА ЗАЯВКИ В TELEGRAM =====
-        async function submitForm(e) {
-            e.preventDefault();
-            
-            const phone = document.getElementById('phone').value;
-            const brand = document.getElementById('carBrand').value;
-            const submitBtn = document.querySelector('#leadForm .btn-primary');
+       // ===== ОТПРАВКА ЗАЯВКИ В TELEGRAM =====
+async function submitForm(e) {
+    e.preventDefault();
+    
+    const phone = document.getElementById('phone').value;
+    const brand = document.getElementById('carBrand').value;
+    const submitBtn = document.querySelector('#leadForm .btn-primary');
 
-            // Валидация телефона
-            const phoneClean = phone.replace(/\D/g, '');
-            if (phoneClean.length < 11) {
-                document.getElementById('phone').classList.add('error');
-                setTimeout(() => document.getElementById('phone').classList.remove('error'), 500);
-                return;
-            }
+    // Валидация телефона
+    const phoneClean = phone.replace(/\D/g, '');
+    if (phoneClean.length < 11) {
+        document.getElementById('phone').classList.add('error');
+        setTimeout(() => document.getElementById('phone').classList.remove('error'), 500);
+        return;
+    }
 
-            // МГНОВЕННО показываем успех
-            const originalText = submitBtn.textContent;
-            submitBtn.textContent = '✅ Отправлено!';
-            submitBtn.style.background = '#25d366';
-            
-            document.getElementById('successMessage').classList.add('show');
-            if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_submit');
+    // МГНОВЕННО показываем успех
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = '✅ Отправлено!';
+    submitBtn.style.background = '#25d366';
+    
+    document.getElementById('successMessage').classList.add('show');
+    if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_submit');
 
-            // Очищаем форму
-            document.getElementById('phone').value = '';
-            document.getElementById('carBrand').value = '';
+    // Очищаем форму
+    document.getElementById('phone').value = '';
+    document.getElementById('carBrand').value = '';
 
-            // Возвращаем кнопку через 3 секунды
-            setTimeout(() => {
-                submitBtn.textContent = originalText;
-                submitBtn.style.background = '';
-                submitBtn.disabled = false;
-                submitBtn.style.opacity = '1';
-                document.getElementById('successMessage').classList.remove('show');
-            }, 3000);
+    // Возвращаем кнопку через 3 секунды
+    setTimeout(() => {
+        submitBtn.textContent = originalText;
+        submitBtn.style.background = '';
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        document.getElementById('successMessage').classList.remove('show');
+    }, 3000);
 
-            // ОТПРАВКА В TELEGRAM В ФОНЕ
-            const time = new Date().toLocaleString('ru-RU');
-            const text = `🚗 Новая заявка!\n\n📞 ${phone}\n🚙 ${brand || 'Не указано'}\n⏰ ${time}`;
+    // ОТПРАВКА В TELEGRAM В ФОНЕ (без таймаута)
+    const time = new Date().toLocaleString('ru-RU');
+    const text = `🚗 Новая заявка!\n\n📞 ${phone}\n🚙 ${brand || 'Не указано'}\n⏰ ${time}`;
 
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 10000);
-                
-                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ 
-                        chat_id: CHAT_ID, 
-                        text: text,
-                        parse_mode: 'HTML'
-                    }),
-                    signal: controller.signal
-                });
-                
-                clearTimeout(timeoutId);
-                
-                if (response.ok) {
-                    console.log('✅ Заявка отправлена в Telegram');
-                } else {
-                    console.warn('⚠️ Telegram вернул ошибку:', response.status);
-                    saveLeadLocally(phone, brand, time);
-                }
-            } catch (error) {
-                console.warn('⚠️ Ошибка отправки в Telegram:', error.message);
-                saveLeadLocally(phone, brand, time);
-            }
-        }
+    sendToTelegram(text).catch(err => {
+        console.warn('⚠️ Ошибка отправки:', err);
+        saveLeadLocally(phone, brand, time);
+    });
+}
 
-        // Сохранение заявки локально при ошибке
-        function saveLeadLocally(phone, brand, time) {
-            try {
-                const saved = JSON.parse(localStorage.getItem('savedLeads') || '[]');
-                saved.push({ phone, brand, time: new Date().toISOString(), sent: false });
-                localStorage.setItem('savedLeads', JSON.stringify(saved));
-                console.log('💾 Заявка сохранена локально');
-            } catch (e) {}
-        }
+// Функция отправки в Telegram (переиспользуемая)
+async function sendToTelegram(text) {
+    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+            chat_id: CHAT_ID, 
+            text: text,
+            parse_mode: 'HTML'
+        }),
+        keepalive: true // запрос продолжится даже если пользователь закроет страницу
+    });
+    
+    if (!response.ok) {
+        throw new Error(`Telegram error: ${response.status}`);
+    }
+    
+    console.log('✅ Заявка отправлена в Telegram');
+    return response;
+}
+
+// Сохранение заявки локально при ошибке
+function saveLeadLocally(phone, brand, time) {
+    try {
+        const saved = JSON.parse(localStorage.getItem('savedLeads') || '[]');
+        saved.push({ phone, brand, time: new Date().toISOString(), sent: false });
+        localStorage.setItem('savedLeads', JSON.stringify(saved));
+        console.log('💾 Заявка сохранена локально');
+    } catch (e) {}
+}
 
         // ===== МАСКА ТЕЛЕФОНА =====
         document.getElementById('phone').addEventListener('input', function(e) {
@@ -1366,46 +1364,36 @@
             if (e.target === this) closeExitPopup();
         });
 
-        // ===== АВТООТПРАВКА СОХРАНЁННЫХ ЗАЯВОК =====
-        window.addEventListener('load', () => {
-            setTimeout(async () => {
+// ===== АВТООТПРАВКА СОХРАНЁННЫХ ЗАЯВОК =====
+window.addEventListener('load', () => {
+    setTimeout(async () => {
+        try {
+            const saved = JSON.parse(localStorage.getItem('savedLeads') || '[]');
+            if (saved.length === 0) return;
+            
+            console.log(`📤 Отправляю ${saved.length} сохранённых заявок...`);
+            const stillFailed = [];
+            
+            for (const lead of saved) {
+                if (lead.sent) continue;
+                const text = `🚗 ЗАЯВКА С ЗАДЕРЖКОЙ!\n\n📞 ${lead.phone}\n🚙 ${lead.brand || 'Не указано'}\n⏰ ${new Date(lead.time).toLocaleString('ru-RU')}`;
+                
                 try {
-                    const saved = JSON.parse(localStorage.getItem('savedLeads') || '[]');
-                    if (saved.length === 0) return;
-                    
-                    console.log(`📤 Отправляю ${saved.length} сохранённых заявок...`);
-                    const stillFailed = [];
-                    
-                    for (const lead of saved) {
-                        if (lead.sent) continue;
-                        const text = `🚗 ЗАЯВКА С ЗАДЕРЖКОЙ!\n\n📞 ${lead.phone}\n🚙 ${lead.brand || 'Не указано'}\n⏰ ${new Date(lead.time).toLocaleString('ru-RU')}`;
-                        
-                        try {
-                            const controller = new AbortController();
-                            const timeoutId = setTimeout(() => controller.abort(), 10000);
-                            const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({ chat_id: CHAT_ID, text: text }),
-                                signal: controller.signal
-                            });
-                            clearTimeout(timeoutId);
-                            
-                            if (response.ok) {
-                                lead.sent = true;
-                                console.log('✅ Отправлена заявка от', lead.phone);
-                            } else {
-                                stillFailed.push(lead);
-                            }
-                        } catch (e) {
-                            stillFailed.push(lead);
-                        }
-                    }
-                    
-                    localStorage.setItem('savedLeads', JSON.stringify(stillFailed));
-                } catch (e) {}
-            }, 3000);
-        });
+                    await sendToTelegram(text);
+                    lead.sent = true;
+                    console.log('✅ Отправлена заявка от', lead.phone);
+                } catch (e) {
+                    console.warn('⚠️ Не удалось отправить:', lead.phone, e);
+                    stillFailed.push(lead);
+                }
+            }
+            
+            localStorage.setItem('savedLeads', JSON.stringify(stillFailed));
+        } catch (e) {
+            console.error('Ошибка автоотправки:', e);
+        }
+    }, 3000);
+});
     </script>
 
 </body>
