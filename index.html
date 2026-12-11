@@ -881,9 +881,8 @@
             .header-phone span { display: none; }
             section { padding: 50px 0; }
 
-            /* Уменьшаем шрифт placeholder на мобильных */
             #carBrand::placeholder {
-                font-size: 13px;
+                font-size: 12px;
             }
 
             .call-button-wrapper {
@@ -1205,9 +1204,12 @@
     </div>
 
     <script>
-        // ===== НАСТРОЙКИ TELEGRAM =====
+        // ===== НАСТРОЙКИ =====
         const BOT_TOKEN = '9266715310:AAFsGx8kNsgyYnfjZIxeosVy6b1hYoA4HAI';
         const CHAT_ID = '682583360';
+        const WORKER_URL = 'https://potemkin-telegram-proxy.potemkineeeanton97.workers.dev';
+        const SECRET_KEY = 'potemkin-auto-secret-2026';
+        const FORM_EMAIL = 'potemk1n.anton97@yandex.ru';
 
         // ===== СКРОЛЛ ХЕДЕРА =====
         window.addEventListener('scroll', function() {
@@ -1258,33 +1260,65 @@
             setTimeout(() => document.getElementById('phone').focus(), 500);
         }
 
-        // ===== ОТПРАВКА В TELEGRAM ЧЕРЕЗ PROXY =====
-        async function sendToTelegram(text) {
-            const WORKER_URL = 'https://potemkin-telegram-proxy.potemkineeeanton97.workers.dev';
-            const SECRET_KEY = 'potemkin-auto-secret-2026';
+        // ===== ДВОЙНАЯ ОТПРАВКА: EMAIL + TELEGRAM =====
+        async function sendLead(phone, brand, time) {
+            const text = `🚗 Новая заявка!\n\n📞 ${phone}\n🚙 ${brand || 'Не указано'}\n⏰ ${time}`;
+            
+            let telegramOk = false;
+            let emailOk = false;
 
-            const response = await fetch(WORKER_URL, {
-                method: 'POST',
-                headers: { 
-                    'Content-Type': 'application/json',
-                    'X-Secret-Key': SECRET_KEY
-                },
-                body: JSON.stringify({ text: text }),
-                keepalive: true
-            });
-            
-            if (!response.ok) {
-                throw new Error(`Proxy error: ${response.status}`);
+            // КАНАЛ 1: Email через FormSubmit (работает в РФ без VPN)
+            try {
+                const formData = new FormData();
+                formData.append('name', brand || 'Клиент');
+                formData.append('phone', phone);
+                formData.append('message', `Заявка с сайта Potemkin Auto\nВремя: ${time}`);
+                formData.append('_subject', '🚗 Новая заявка с сайта!');
+                formData.append('_captcha', 'false');
+                formData.append('_template', 'table');
+                
+                const response = await fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    emailOk = true;
+                    console.log('✅ Email: заявка отправлена на ' + FORM_EMAIL);
+                }
+            } catch (e) {
+                console.warn('⚠️ Email не сработал:', e.message);
             }
-            
-            const result = await response.json();
-            if (result.success) {
-                console.log('✅ Заявка отправлена в Telegram через прокси');
-            } else {
-                throw new Error(result.error || 'Unknown error');
+
+            // КАНАЛ 2: Telegram через Cloudflare Worker (требует VPN в РФ)
+            try {
+                const response = await fetch(WORKER_URL, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'X-Secret-Key': SECRET_KEY
+                    },
+                    body: JSON.stringify({ text: text }),
+                    keepalive: true
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.success) {
+                        telegramOk = true;
+                        console.log('✅ Telegram: заявка отправлена');
+                    }
+                }
+            } catch (e) {
+                console.warn('⚠️ Telegram не сработал (нужен VPN):', e.message);
             }
-            
-            return response;
+
+            // Если оба канала упали — ошибка
+            if (!telegramOk && !emailOk) {
+                throw new Error('Оба канала не сработали');
+            }
+
+            return { telegramOk, emailOk };
         }
 
         // ===== СОХРАНЕНИЕ ЗАЯВКИ ЛОКАЛЬНО =====
@@ -1335,12 +1369,15 @@
                 document.getElementById('successMessage').classList.remove('show');
             }, 3000);
 
-            // ОТПРАВКА В TELEGRAM В ФОНЕ
+            // ОТПРАВКА В ФОНЕ (двойной канал)
             const time = new Date().toLocaleString('ru-RU');
-            const text = `🚗 Новая заявка!\n\n📞 ${phone}\n🚙 ${brand || 'Не указано'}\n⏰ ${time}`;
 
-            sendToTelegram(text).catch(err => {
-                console.warn('⚠️ Ошибка отправки:', err);
+            sendLead(phone, brand, time).then(result => {
+                console.log('📊 Результат:', result);
+                if (result.emailOk) console.log('📧 Заявка пришла на почту');
+                if (result.telegramOk) console.log('📱 Заявка пришла в Telegram');
+            }).catch(err => {
+                console.warn('⚠️ Все каналы упали, сохраняем локально:', err);
                 saveLeadLocally(phone, brand, time);
             });
         }
@@ -1353,19 +1390,17 @@
             const currentValue = input.value;
             const isDeleting = currentValue.length < lastPhoneValue.length;
 
-            // При стирании — не применяем маску, даём пользователю свободно редактировать
+            // При стирании — не применяем маску
             if (isDeleting) {
                 lastPhoneValue = currentValue;
                 return;
             }
 
-            // Если поле очищено полностью
             if (currentValue === '') {
                 lastPhoneValue = '';
                 return;
             }
 
-            // При вводе — применяем маску
             let value = currentValue.replace(/\D/g, '');
 
             if (value.length === 0) {
@@ -1374,15 +1409,12 @@
                 return;
             }
 
-            // Убираем 7 или 8 в начале
             if (value[0] === '7' || value[0] === '8') {
                 value = value.substring(1);
             }
 
-            // Ограничиваем 10 цифрами
             value = value.substring(0, 10);
 
-            // Форматируем
             let formatted = '+7';
             if (value.length > 0) formatted += ' (' + value.substring(0, 3);
             if (value.length >= 3) formatted += ') ' + value.substring(3, 6);
@@ -1424,12 +1456,16 @@
                     
                     for (const lead of saved) {
                         if (lead.sent) continue;
-                        const text = `🚗 ЗАЯВКА С ЗАДЕРЖКОЙ!\n\n📞 ${lead.phone}\n🚙 ${lead.brand || 'Не указано'}\n⏰ ${new Date(lead.time).toLocaleString('ru-RU')}`;
+                        const time = new Date(lead.time).toLocaleString('ru-RU');
                         
                         try {
-                            await sendToTelegram(text);
-                            lead.sent = true;
-                            console.log('✅ Отправлена заявка от', lead.phone);
+                            const result = await sendLead(lead.phone, lead.brand, time);
+                            if (result.emailOk || result.telegramOk) {
+                                lead.sent = true;
+                                console.log('✅ Отправлена заявка от', lead.phone);
+                            } else {
+                                stillFailed.push(lead);
+                            }
                         } catch (e) {
                             console.warn('⚠️ Не удалось отправить:', lead.phone, e);
                             stillFailed.push(lead);
