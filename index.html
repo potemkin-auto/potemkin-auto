@@ -1262,63 +1262,82 @@
             setTimeout(() => document.getElementById('phone').focus(), 500);
         }
 
-        // ===== ОТПРАВКА ЗАЯВКИ =====
+        // ===== ОТПРАВКА ЗАЯВКИ (параллельно) =====
         async function sendLead(phone, brand, time) {
             const text = `🚗 Новая заявка!\n\n📞 ${phone}\n🚙 ${brand || 'Не указано'}\n⏰ ${time}`;
             
-            let emailOk = false;
-            let telegramOk = false;
-
-            // КАНАЛ 1: Email через FormSubmit
-            try {
-                const formData = new FormData();
-                formData.append('name', brand || 'Клиент');
-                formData.append('phone', phone);
-                formData.append('message', `Заявка с сайта Potemkin Auto\nВремя: ${time}`);
-                formData.append('_subject', '🚗 Новая заявка с сайта!');
-                formData.append('_captcha', 'false');
-                formData.append('_template', 'table');
-                
-                const response = await fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
-                    method: 'POST',
-                    body: formData
-                });
-                
-                if (response.ok) {
-                    emailOk = true;
-                    console.log('✅ Email: заявка отправлена на ' + FORM_EMAIL);
-                }
-            } catch (e) {
-                console.warn('⚠️ Email не сработал:', e.message);
-            }
-
-            // КАНАЛ 2: Telegram через Cloudflare Worker
-            try {
-                const response = await fetch(WORKER_URL, {
-                    method: 'POST',
-                    headers: { 
-                        'Content-Type': 'application/json',
-                        'X-Secret-Key': SECRET_KEY
-                    },
-                    body: JSON.stringify({ text: text }),
-                    keepalive: true
-                });
-                
-                if (response.ok) {
-                    const result = await response.json();
-                    if (result.success) {
-                        telegramOk = true;
-                        console.log('✅ Telegram: заявка отправлена');
+            const [emailResult, telegramResult] = await Promise.allSettled([
+                // Email
+                (async () => {
+                    try {
+                        const formData = new FormData();
+                        formData.append('name', brand || 'Клиент');
+                        formData.append('phone', phone);
+                        formData.append('message', `Заявка с сайта Potemkin Auto\nВремя: ${time}`);
+                        formData.append('_subject', '🚗 Новая заявка с сайта!');
+                        formData.append('_captcha', 'false');
+                        formData.append('_template', 'table');
+                        
+                        const response = await fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        if (response.ok) {
+                            console.log('✅ Email: заявка отправлена на ' + FORM_EMAIL);
+                            return true;
+                        }
+                    } catch (e) {
+                        console.warn('⚠️ Email не сработал:', e.message);
                     }
-                }
-            } catch (e) {
-                console.warn('⚠️ Telegram не сработал:', e.message);
-            }
+                    return false;
+                })(),
+                
+                // Telegram
+                (async () => {
+                    try {
+                        const response = await fetch(WORKER_URL, {
+                            method: 'POST',
+                            headers: { 
+                                'Content-Type': 'application/json',
+                                'X-Secret-Key': SECRET_KEY
+                            },
+                            body: JSON.stringify({ text: text }),
+                            keepalive: true
+                        });
+                        
+                        if (response.ok) {
+                            const result = await response.json();
+                            if (result.success) {
+                                console.log('✅ Telegram: заявка отправлена');
+                                return true;
+                            }
+                        }
+                    } catch (e) {
+                        console.warn('⚠️ Telegram не сработал:', e.message);
+                    }
+                    return false;
+                })()
+            ]);
 
-            return { emailOk, telegramOk };
+            return {
+                emailOk: emailResult.value === true,
+                telegramOk: telegramResult.value === true
+            };
         }
 
-        // ===== ОТПРАВКА ФОРМЫ (всегда показываем успех) =====
+        // ===== ТИХАЯ СТРАХОВКА =====
+        function saveLeadLocally(phone, brand, time) {
+            try {
+                const saved = JSON.parse(localStorage.getItem('savedLeads') || '[]');
+                if (saved.some(l => l.phone === phone && l.time === time)) return;
+                saved.push({ phone, brand, time: new Date().toISOString(), sent: false });
+                localStorage.setItem('savedLeads', JSON.stringify(saved));
+                console.log('💾 Заявка сохранена локально');
+            } catch (e) {}
+        }
+
+        // ===== ОТПРАВКА ФОРМЫ (быстрая + тихая страховка) =====
         async function submitForm(e) {
             e.preventDefault();
 
@@ -1340,10 +1359,8 @@
                 return;
             }
 
-            // Скрыть прошлое сообщение
             successMsg.classList.remove('show');
 
-            // Показываем статус отправки
             const originalText = submitBtn.textContent;
             submitBtn.textContent = '⏳ Отправляем...';
             submitBtn.disabled = true;
@@ -1351,36 +1368,79 @@
 
             const time = new Date().toLocaleString('ru-RU');
 
-            // Отправляем в фоне (с таймаутом), но ВСЕГДА показываем успех
-            try {
-                await Promise.race([
-                    sendLead(phone, brand, time),
-                    new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000))
-                ]);
-            } catch (err) {
-                console.warn('⚠️ Отправка не подтверждена:', err);
-            }
+            // Отправляем в фоне, НЕ блокируем UI
+            sendLead(phone, brand, time).then(result => {
+                if (!result.emailOk && !result.telegramOk) {
+                    saveLeadLocally(phone, brand, time);
+                    console.warn('💾 Заявка сохранена локально для повторной отправки');
+                }
+            }).catch(err => {
+                saveLeadLocally(phone, brand, time);
+                console.warn('💾 Заявка сохранена локально:', err);
+            });
 
-            // Показываем успех независимо от результата
-            submitBtn.textContent = '✅ Отправлено!';
-            submitBtn.style.background = '#25d366';
-            successMsg.classList.add('show');
-            if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_submit');
-
-            // Очищаем форму
-            document.getElementById('phone').value = '';
-            document.getElementById('carBrand').value = '';
-            lastPhoneValue = '';
-
-            // Возвращаем кнопку через 4 секунды
+            // Показываем успех СРАЗУ (клиент не видит ошибок)
             setTimeout(() => {
-                submitBtn.textContent = originalText;
-                submitBtn.style.background = '';
-                submitBtn.disabled = false;
-                submitBtn.style.opacity = '1';
-                successMsg.classList.remove('show');
-            }, 4000);
+                submitBtn.textContent = '✅ Отправлено!';
+                submitBtn.style.background = '#25d366';
+                successMsg.classList.add('show');
+                if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_submit');
+
+                document.getElementById('phone').value = '';
+                document.getElementById('carBrand').value = '';
+                lastPhoneValue = '';
+
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.style.background = '';
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                    successMsg.classList.remove('show');
+                }, 3000);
+            }, 500);
         }
+
+        // ===== АВТООТПРАВКА СОХРАНЁННЫХ ЗАЯВОК ПРИ ЗАГРУЗКЕ =====
+        window.addEventListener('load', () => {
+            setTimeout(async () => {
+                try {
+                    const saved = JSON.parse(localStorage.getItem('savedLeads') || '[]');
+                    if (saved.length === 0) return;
+                    
+                    console.log(`📤 Отправляю ${saved.length} сохранённых заявок...`);
+                    const stillFailed = [];
+                    
+                    for (let i = 0; i < saved.length; i++) {
+                        const lead = saved[i];
+                        if (lead.sent) continue;
+                        
+                        const time = new Date(lead.time).toLocaleString('ru-RU');
+                        
+                        try {
+                            const result = await sendLead(lead.phone, lead.brand, time);
+                            if (result.emailOk || result.telegramOk) {
+                                lead.sent = true;
+                                console.log(`✅ Добита заявка #${i+1} от`, lead.phone);
+                            } else {
+                                stillFailed.push(lead);
+                            }
+                        } catch (e) {
+                            console.warn(`⚠️ Заявка #${i+1} не отправлена:`, lead.phone, e);
+                            stillFailed.push(lead);
+                        }
+                        
+                        if (i < saved.length - 1) {
+                            await new Promise(r => setTimeout(r, 2500));
+                        }
+                    }
+                    
+                    localStorage.setItem('savedLeads', JSON.stringify(stillFailed));
+                    console.log(`📊 Осталось несохранённых: ${stillFailed.length}`);
+                } catch (e) {
+                    console.error('Ошибка автоотправки:', e);
+                }
+            }, 4000);
+        });
 
         // ===== УЛУЧШЕННАЯ МАСКА ТЕЛЕФОНА =====
         let lastPhoneValue = '';
