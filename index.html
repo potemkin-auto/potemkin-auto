@@ -6,9 +6,14 @@
     <title>Срочный выкуп авто в Москве и МО — Деньги за 1 час | Potemkin Auto</title>
     <meta name="description" content="Выкупим ваш автомобиль в Москве и Московской области за 1 час. Деньги сразу наличными или на карту. Бесплатная оценка и эвакуатор. Работаем 7 дней в неделю.">
     <meta name="keywords" content="выкуп авто Москва, срочный выкуп автомобилей, продать авто быстро, выкуп битых авто, автовыкуп МО">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Potemkin Anton">
+    <link rel="canonical" href="https://potemkin-auto.ru/">
     <meta property="og:title" content="Выкупим ваш авто за 1 час — Деньги сразу">
     <meta property="og:description" content="Бесплатная оценка за 15 минут. До 95% от рыночной цены. Москва и МО.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://potemkin-auto.ru/">
+    <meta property="og:image" content="https://potemkin-auto.ru/og.jpg">
     
     <script type="application/ld+json">
     {
@@ -22,7 +27,8 @@
             "addressLocality": "Балашиха",
             "addressRegion": "Московская область"
         },
-        "openingHours": "Mo-Su 08:00-22:00"
+        "openingHours": "Mo-Su 08:00-22:00",
+        "url": "https://potemkin-auto.ru/"
     }
     </script>
 
@@ -881,9 +887,7 @@
             .header-phone span { display: none; }
             section { padding: 50px 0; }
 
-            #carBrand::placeholder {
-                font-size: 12px;
-            }
+            #carBrand::placeholder { font-size: 12px; }
 
             .call-button-wrapper {
                 display: block;
@@ -966,6 +970,43 @@
             animation: fadeInUp 0.5s;
         }
 
+        .error-message {
+            display: none;
+            background: rgba(255, 59, 59, 0.1);
+            border: 1px solid var(--red);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .error-message.show { display: block; animation: fadeInUp 0.5s; }
+
+        .err-phone {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .err-btns { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+
+        .err-btn {
+            padding: 8px 16px;
+            border-radius: 30px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .err-btn.wa { background: #25d366; }
+        .err-btn.tg { background: #0088cc; }
+
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
@@ -1021,6 +1062,15 @@
                     </form>
                     <div class="success-message" id="successMessage">
                         ✅ Заявка отправлена! Перезвоним в течение 15 минут.
+                    </div>
+                    <div class="error-message" id="errorMessage">
+                        ⚠️ Не удалось отправить заявку автоматически.<br>
+                        Позвоните нам — ответим сразу:
+                        <a href="tel:+79105541581" class="err-phone">+7 (910) 554-15-81</a>
+                        <div class="err-btns">
+                            <a href="https://wa.me/79105541581" target="_blank" class="err-btn wa">WhatsApp</a>
+                            <a href="https://t.me/Potemkin_auto" target="_blank" class="err-btn tg">Telegram</a>
+                        </div>
                     </div>
                     <div class="form-social-proof">
                         <div class="avatars">
@@ -1205,8 +1255,6 @@
 
     <script>
         // ===== НАСТРОЙКИ =====
-        const BOT_TOKEN = '9266715310:AAFsGx8kNsgyYnfjZIxeosVy6b1hYoA4HAI';
-        const CHAT_ID = '682583360';
         const WORKER_URL = 'https://api.potemkin-auto.ru';
         const SECRET_KEY = 'potemkin-auto-secret-2026';
         const FORM_EMAIL = 'potemk1n.anton97@yandex.ru';
@@ -1290,7 +1338,7 @@
                 console.warn('⚠️ Email не сработал:', e.message);
             }
 
-            // КАНАЛ 2: Telegram через Cloudflare Worker (требует VPN в РФ)
+            // КАНАЛ 2: Telegram через Cloudflare Worker
             try {
                 const response = await fetch(WORKER_URL, {
                     method: 'POST',
@@ -1310,10 +1358,9 @@
                     }
                 }
             } catch (e) {
-                console.warn('⚠️ Telegram не сработал (нужен VPN):', e.message);
+                console.warn('⚠️ Telegram не сработал:', e.message);
             }
 
-            // Если оба канала упали — ошибка
             if (!telegramOk && !emailOk) {
                 throw new Error('Оба канала не сработали');
             }
@@ -1334,52 +1381,74 @@
         // ===== ОТПРАВКА ФОРМЫ =====
         async function submitForm(e) {
             e.preventDefault();
-            
+
             const phone = document.getElementById('phone').value;
             const brand = document.getElementById('carBrand').value;
             const submitBtn = document.querySelector('#leadForm .btn-primary');
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
 
             // Валидация телефона
             const phoneClean = phone.replace(/\D/g, '');
             if (phoneClean.length < 11) {
-                document.getElementById('phone').classList.add('error');
-                setTimeout(() => document.getElementById('phone').classList.remove('error'), 500);
+                const inp = document.getElementById('phone');
+                inp.classList.add('error');
+                inp.setAttribute('placeholder', 'Введите номер полностью, напр. +7 916 123-45-67');
+                setTimeout(() => {
+                    inp.classList.remove('error');
+                    inp.setAttribute('placeholder', 'Ваш телефон *');
+                }, 2500);
                 return;
             }
 
-            // МГНОВЕННО показываем успех
+            // Скрыть прошлые сообщения
+            successMsg.classList.remove('show');
+            errorMsg.classList.remove('show');
+
+            // Показываем статус отправки (НЕ успех!)
             const originalText = submitBtn.textContent;
-            submitBtn.textContent = '✅ Отправлено!';
-            submitBtn.style.background = '#25d366';
-            
-            document.getElementById('successMessage').classList.add('show');
-            if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_submit');
+            submitBtn.textContent = '⏳ Отправляем...';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.8';
 
-            // Очищаем форму
-            document.getElementById('phone').value = '';
-            document.getElementById('carBrand').value = '';
-            lastPhoneValue = '';
-
-            // Возвращаем кнопку через 3 секунды
-            setTimeout(() => {
-                submitBtn.textContent = originalText;
-                submitBtn.style.background = '';
-                submitBtn.disabled = false;
-                submitBtn.style.opacity = '1';
-                document.getElementById('successMessage').classList.remove('show');
-            }, 3000);
-
-            // ОТПРАВКА В ФОНЕ (двойной канал)
             const time = new Date().toLocaleString('ru-RU');
 
-            sendLead(phone, brand, time).then(result => {
-                console.log('📊 Результат:', result);
-                if (result.emailOk) console.log('📧 Заявка пришла на почту');
-                if (result.telegramOk) console.log('📱 Заявка пришла в Telegram');
-            }).catch(err => {
-                console.warn('⚠️ Все каналы упали, сохраняем локально:', err);
+            try {
+                // Ждём реального результата отправки (с таймаутом 6 сек)
+                const result = await Promise.race([
+                    sendLead(phone, brand, time),
+                    new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))
+                ]);
+
+                // Успех только если хотя бы один канал реально сработал
+                if (result.emailOk || result.telegramOk) {
+                    submitBtn.textContent = '✅ Отправлено!';
+                    submitBtn.style.background = '#25d366';
+                    successMsg.classList.add('show');
+                    if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_submit');
+
+                    document.getElementById('phone').value = '';
+                    document.getElementById('carBrand').value = '';
+                    lastPhoneValue = '';
+                } else {
+                    throw new Error('no_channel');
+                }
+            } catch (err) {
+                console.warn('⚠️ Отправка не прошла:', err);
                 saveLeadLocally(phone, brand, time);
-            });
+                submitBtn.textContent = 'Попробовать ещё';
+                submitBtn.style.background = '';
+                errorMsg.classList.add('show');
+                if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_fail_show_phone');
+            } finally {
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.style.background = '';
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                    successMsg.classList.remove('show');
+                }, 4000);
+            }
         }
 
         // ===== УЛУЧШЕННАЯ МАСКА ТЕЛЕФОНА =====
@@ -1390,7 +1459,6 @@
             const currentValue = input.value;
             const isDeleting = currentValue.length < lastPhoneValue.length;
 
-            // При стирании — не применяем маску
             if (isDeleting) {
                 lastPhoneValue = currentValue;
                 return;
@@ -1454,25 +1522,33 @@
                     console.log(`📤 Отправляю ${saved.length} сохранённых заявок...`);
                     const stillFailed = [];
                     
-                    for (const lead of saved) {
+                    for (let i = 0; i < saved.length; i++) {
+                        const lead = saved[i];
                         if (lead.sent) continue;
+                        
                         const time = new Date(lead.time).toLocaleString('ru-RU');
+                        
+                        if (i > 0) {
+                            console.log('⏳ Жду 3 секунды перед следующей заявкой...');
+                            await new Promise(r => setTimeout(r, 3000));
+                        }
                         
                         try {
                             const result = await sendLead(lead.phone, lead.brand, time);
                             if (result.emailOk || result.telegramOk) {
                                 lead.sent = true;
-                                console.log('✅ Отправлена заявка от', lead.phone);
+                                console.log(`✅ Отправлена заявка #${i+1} от`, lead.phone);
                             } else {
                                 stillFailed.push(lead);
                             }
                         } catch (e) {
-                            console.warn('⚠️ Не удалось отправить:', lead.phone, e);
+                            console.warn(`⚠️ Заявка #${i+1} не отправлена:`, lead.phone, e);
                             stillFailed.push(lead);
                         }
                     }
                     
                     localStorage.setItem('savedLeads', JSON.stringify(stillFailed));
+                    console.log(`📊 Осталось несохранённых: ${stillFailed.length}`);
                 } catch (e) {
                     console.error('Ошибка автоотправки:', e);
                 }
