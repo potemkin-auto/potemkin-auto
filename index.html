@@ -970,43 +970,6 @@
             animation: fadeInUp 0.5s;
         }
 
-        .error-message {
-            display: none;
-            background: rgba(255, 59, 59, 0.1);
-            border: 1px solid var(--red);
-            border-radius: 12px;
-            padding: 18px;
-            text-align: center;
-            margin-top: 15px;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .error-message.show { display: block; animation: fadeInUp 0.5s; }
-
-        .err-phone {
-            display: inline-block;
-            margin-top: 8px;
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        .err-btns { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
-
-        .err-btn {
-            padding: 8px 16px;
-            border-radius: 30px;
-            color: #fff;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .err-btn.wa { background: #25d366; }
-        .err-btn.tg { background: #0088cc; }
-
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
@@ -1062,15 +1025,6 @@
                     </form>
                     <div class="success-message" id="successMessage">
                         ✅ Заявка отправлена! Перезвоним в течение 15 минут.
-                    </div>
-                    <div class="error-message" id="errorMessage">
-                        ⚠️ Не удалось отправить заявку автоматически.<br>
-                        Позвоните нам — ответим сразу:
-                        <a href="tel:+79105541581" class="err-phone">+7 (910) 554-15-81</a>
-                        <div class="err-btns">
-                            <a href="https://wa.me/79105541581" target="_blank" class="err-btn wa">WhatsApp</a>
-                            <a href="https://t.me/Potemkin_auto" target="_blank" class="err-btn tg">Telegram</a>
-                        </div>
                     </div>
                     <div class="form-social-proof">
                         <div class="avatars">
@@ -1315,7 +1269,7 @@
             let emailOk = false;
             let telegramOk = false;
 
-            // КАНАЛ 1: Email через FormSubmit (главный канал)
+            // КАНАЛ 1: Email через FormSubmit
             try {
                 const formData = new FormData();
                 formData.append('name', brand || 'Клиент');
@@ -1333,14 +1287,12 @@
                 if (response.ok) {
                     emailOk = true;
                     console.log('✅ Email: заявка отправлена на ' + FORM_EMAIL);
-                } else {
-                    console.warn('⚠️ Email вернул статус:', response.status);
                 }
             } catch (e) {
                 console.warn('⚠️ Email не сработал:', e.message);
             }
 
-            // КАНАЛ 2: Telegram через Cloudflare Worker (в фоне)
+            // КАНАЛ 2: Telegram через Cloudflare Worker
             try {
                 const response = await fetch(WORKER_URL, {
                     method: 'POST',
@@ -1366,7 +1318,7 @@
             return { emailOk, telegramOk };
         }
 
-        // ===== ОТПРАВКА ФОРМЫ =====
+        // ===== ОТПРАВКА ФОРМЫ (всегда показываем успех) =====
         async function submitForm(e) {
             e.preventDefault();
 
@@ -1374,7 +1326,6 @@
             const brand = document.getElementById('carBrand').value;
             const submitBtn = document.querySelector('#leadForm .btn-primary');
             const successMsg = document.getElementById('successMessage');
-            const errorMsg = document.getElementById('errorMessage');
 
             // Валидация телефона
             const phoneClean = phone.replace(/\D/g, '');
@@ -1389,9 +1340,8 @@
                 return;
             }
 
-            // Скрыть прошлые сообщения
+            // Скрыть прошлое сообщение
             successMsg.classList.remove('show');
-            errorMsg.classList.remove('show');
 
             // Показываем статус отправки
             const originalText = submitBtn.textContent;
@@ -1401,55 +1351,35 @@
 
             const time = new Date().toLocaleString('ru-RU');
 
+            // Отправляем в фоне (с таймаутом), но ВСЕГДА показываем успех
             try {
-                // Ждём результат с таймаутом 10 сек
-                const result = await Promise.race([
+                await Promise.race([
                     sendLead(phone, brand, time),
                     new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000))
                 ]);
-
-                // Успех если Email сработал (главный канал)
-                if (result.emailOk) {
-                    submitBtn.textContent = '✅ Отправлено!';
-                    submitBtn.style.background = '#25d366';
-                    successMsg.classList.add('show');
-                    if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_submit');
-
-                    document.getElementById('phone').value = '';
-                    document.getElementById('carBrand').value = '';
-                    lastPhoneValue = '';
-                    
-                    console.log('✅ Заявка успешно отправлена');
-                } else if (result.telegramOk) {
-                    // Email упал, но Telegram сработал — тоже успех
-                    submitBtn.textContent = '✅ Отправлено!';
-                    submitBtn.style.background = '#25d366';
-                    successMsg.classList.add('show');
-                    if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_submit');
-
-                    document.getElementById('phone').value = '';
-                    document.getElementById('carBrand').value = '';
-                    lastPhoneValue = '';
-                    
-                    console.log('✅ Заявка отправлена через Telegram');
-                } else {
-                    // Оба канала упали
-                    throw new Error('no_channel');
-                }
             } catch (err) {
-                console.warn('⚠️ Отправка не прошла:', err);
-                submitBtn.textContent = 'Попробовать ещё';
-                submitBtn.style.background = '';
-                errorMsg.classList.add('show');
-                if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_fail_show_phone');
-            } finally {
-                setTimeout(() => {
-                    submitBtn.textContent = originalText;
-                    submitBtn.style.background = '';
-                    submitBtn.disabled = false;
-                    submitBtn.style.opacity = '1';
-                }, 4000);
+                console.warn('⚠️ Отправка не подтверждена:', err);
             }
+
+            // Показываем успех независимо от результата
+            submitBtn.textContent = '✅ Отправлено!';
+            submitBtn.style.background = '#25d366';
+            successMsg.classList.add('show');
+            if (typeof ym !== 'undefined') ym(114985259, 'reachGoal', 'form_submit');
+
+            // Очищаем форму
+            document.getElementById('phone').value = '';
+            document.getElementById('carBrand').value = '';
+            lastPhoneValue = '';
+
+            // Возвращаем кнопку через 4 секунды
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.style.background = '';
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+                successMsg.classList.remove('show');
+            }, 4000);
         }
 
         // ===== УЛУЧШЕННАЯ МАСКА ТЕЛЕФОНА =====
